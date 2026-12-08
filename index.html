@@ -490,6 +490,73 @@ button{color:inherit;cursor:pointer}
   color:#aaa;
   margin:5px 0;
 }
+
+/* YOUTUBE-STYLE MORE MENU */
+.watch-actions{
+  display:flex;
+  justify-content:flex-end;
+  position:relative;
+  margin:-5px 0 15px;
+}
+.watch-more-btn{
+  width:44px;
+  height:44px;
+  border:0;
+  border-radius:50%;
+  background:#272727;
+  color:white;
+  font-size:25px;
+  line-height:1;
+  cursor:pointer;
+}
+.watch-more-btn:hover{background:#3a3a3a}
+.watch-more-btn:focus-visible{
+  outline:2px solid white;
+  outline-offset:2px;
+}
+.watch-menu{
+  display:none;
+  position:absolute;
+  top:49px;
+  right:0;
+  width:210px;
+  padding:7px;
+  background:#282828;
+  border:1px solid #3b3b3b;
+  border-radius:12px;
+  box-shadow:0 8px 28px #0009;
+  z-index:15;
+}
+.watch-menu.open{display:block}
+.watch-menu button{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  width:100%;
+  min-height:46px;
+  padding:0 13px;
+  border:0;
+  border-radius:8px;
+  background:transparent;
+  color:#f1f1f1;
+  text-align:left;
+  font-size:14px;
+}
+.watch-menu button:hover{background:#414141}
+.download-icon{
+  width:22px;
+  text-align:center;
+  font-size:19px;
+}
+.download-status{
+  display:none;
+  color:#aaa;
+  font-size:12px;
+  padding:8px 13px 5px;
+  line-height:1.5;
+}
+.download-status.show{display:block}
+
 .description{
   background:#272727;
   border-radius:12px;
@@ -531,7 +598,6 @@ button{color:inherit;cursor:pointer}
   color:white;
   font-size:13px;
   font-weight:bold;
-  z-index:0;
 }
 .related-placeholder span:first-child{
   background:var(--red);
@@ -732,6 +798,26 @@ footer{
         </div>
       </div>
 
+      <!-- THREE-DOT MENU -->
+      <div class="watch-actions">
+        <button
+          class="watch-more-btn"
+          id="watchMoreButton"
+          aria-label="More options"
+          aria-haspopup="true"
+          aria-expanded="false"
+          title="More options"
+        >⋮</button>
+
+        <div class="watch-menu" id="watchMenu">
+          <button id="downloadVideoButton">
+            <span class="download-icon">⇩</span>
+            <span>Download</span>
+          </button>
+          <div class="download-status" id="downloadStatus" aria-live="polite"></div>
+        </div>
+      </div>
+
       <div class="description" id="watchDescription">
         Welcome to MG MUSIC! Enjoy our official music videos.
       </div>
@@ -795,6 +881,104 @@ const muteButton = document.getElementById("muteButton");
 const progress = document.getElementById("videoProgress");
 const currentTimeText = document.getElementById("currentTime");
 const durationText = document.getElementById("duration");
+
+/* DOWNLOAD MENU */
+const watchMoreButton = document.getElementById("watchMoreButton");
+const watchMenu = document.getElementById("watchMenu");
+const downloadVideoButton = document.getElementById("downloadVideoButton");
+const downloadStatus = document.getElementById("downloadStatus");
+
+function closeWatchMenu(){
+  watchMenu.classList.remove("open");
+  watchMoreButton.setAttribute("aria-expanded","false");
+}
+
+watchMoreButton.addEventListener("click",event=>{
+  event.stopPropagation();
+
+  const isOpen = watchMenu.classList.toggle("open");
+  watchMoreButton.setAttribute("aria-expanded",String(isOpen));
+});
+
+watchMenu.addEventListener("click",event=>{
+  event.stopPropagation();
+});
+
+document.addEventListener("click",()=>{
+  closeWatchMenu();
+});
+
+document.addEventListener("keydown",event=>{
+  if(event.key === "Escape"){
+    closeWatchMenu();
+  }
+});
+
+/* DOWNLOAD CURRENT VIDEO */
+async function downloadCurrentVideo(){
+  const video = videos.find(v=>v.id===currentVideoId);
+  if(!video) return;
+
+  downloadVideoButton.disabled = true;
+  downloadVideoButton.style.opacity = ".6";
+  downloadStatus.textContent = "Preparing download...";
+  downloadStatus.classList.add("show");
+
+  const safeName = video.title
+    .replace(/[^\w\- ]/g,"")
+    .trim()
+    .replace(/\s+/g,"-") || "MG-MUSIC-VIDEO";
+
+  try{
+    /*
+      Fetching the file as a Blob can force a download
+      when the video host allows cross-origin requests.
+    */
+    const response = await fetch(video.url);
+
+    if(!response.ok){
+      throw new Error("Download request failed");
+    }
+
+    const blob = await response.blob();
+    const blobUrl = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+    link.href = blobUrl;
+    link.download = safeName + ".mp4";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(()=>{
+      URL.revokeObjectURL(blobUrl);
+    },60000);
+
+    downloadStatus.textContent = "Download started.";
+  }catch(error){
+    /*
+      Fallback: use the original video URL.
+      The server may need to allow downloads through
+      its Content-Disposition response header.
+    */
+    const link = document.createElement("a");
+    link.href = video.url;
+    link.download = safeName + ".mp4";
+    link.target = "_blank";
+    link.rel = "noopener";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    downloadStatus.textContent =
+      "If the video opens instead, the server must enable direct downloads.";
+  }
+
+  downloadVideoButton.disabled = false;
+  downloadVideoButton.style.opacity = "1";
+}
+
+downloadVideoButton.addEventListener("click",downloadCurrentVideo);
 
 function formatTime(seconds){
   if(!Number.isFinite(seconds)) return "0:00";
@@ -917,10 +1101,7 @@ function createPlaceholder(){
   return placeholder;
 }
 
-/* VIDEO-BASED THUMBNAIL
-   No JPG files are required.
-   The original MP4 is used to display a preview frame.
-*/
+/* VIDEO-BASED THUMBNAIL */
 function createThumbnail(video){
   const wrapper = document.createElement("div");
   wrapper.className = "thumb";
@@ -1123,6 +1304,10 @@ function openVideo(id,autoplay=true,updateHistory=true){
 
   currentVideoId = video.id;
 
+  closeWatchMenu();
+  downloadStatus.classList.remove("show");
+  downloadStatus.textContent = "";
+
   homePage.style.display = "none";
   watchPage.style.display = "block";
 
@@ -1182,6 +1367,8 @@ function showHome(updateHistory=true){
   player.load();
 
   currentVideoId = null;
+  closeWatchMenu();
+
   watchPage.style.display = "none";
   homePage.style.display = "block";
 
