@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -152,6 +153,29 @@ button{color:inherit;cursor:pointer}
 .related-info strong{font-size:13px;line-height:1.5;display:block}
 .related-info span{display:block;color:#aaa;font-size:11px;margin-top:6px}
 .empty{display:none;text-align:center;padding:65px;color:#aaa}
+
+/* APARAT SHORT VIDEOS */
+#shortsPage{display:none;min-height:70vh}
+.shorts-header{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:15px;flex-wrap:wrap;margin:10px 0 20px
+}
+.shorts-header h1{font-size:21px;margin:0}
+.aparat-open{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:11px 17px;border:0;border-radius:9px;
+  background:#ed145b;color:white;text-decoration:none;
+  font-size:13px;font-weight:bold
+}
+.aparat-open:hover{background:#c8104c}
+.shorts-frame{
+  width:100%;height:calc(100vh - 190px);min-height:500px;
+  border:1px solid #303030;border-radius:12px;
+  overflow:hidden;background:#181818
+}
+.shorts-frame iframe{width:100%;height:100%;border:0;background:#181818}
+.shorts-note{color:#aaa;font-size:12px;line-height:1.8;margin-top:12px}
+
 footer{border-top:1px solid #292929;color:#777;text-align:center;padding:25px;margin-top:50px;font-size:12px}
 
 /* RESPONSIVE */
@@ -182,6 +206,7 @@ footer{border-top:1px solid #292929;color:#777;text-align:center;padding:25px;ma
   .control-btn{min-width:35px;height:35px;font-size:14px}
   .control-btn.seek-btn{min-width:48px;font-size:12px}
   .video-time{font-size:10px}
+  .shorts-frame{height:calc(100vh - 190px);min-height:450px}
 }
 </style>
 </head>
@@ -211,6 +236,13 @@ footer{border-top:1px solid #292929;color:#777;text-align:center;padding:25px;ma
   <div class="nav-link active" id="homeNav"><span class="nav-icon">⌂</span><span>Home</span></div>
   <div class="nav-link" id="videosNav"><span class="nav-icon">▶</span><span>Videos</span></div>
   <div class="nav-link"><span class="nav-icon">♫</span><span>Music</span></div>
+
+  <!-- SHORT VIDEOS -->
+  <div class="nav-link" id="shortsNav">
+    <span class="nav-icon">▣</span>
+    <span>Short Videos</span>
+  </div>
+
   <div class="nav-sep"></div>
   <div class="nav-heading">You ›</div>
   <div class="nav-link"><span class="nav-icon">▣</span><span>Library</span></div>
@@ -220,6 +252,7 @@ footer{border-top:1px solid #292929;color:#777;text-align:center;padding:25px;ma
 </aside>
 
 <main class="main">
+
 <section id="homePage">
   <div class="chipbar">
     <button class="chip active" data-filter="all">All</button>
@@ -282,6 +315,34 @@ footer{border-top:1px solid #292929;color:#777;text-align:center;padding:25px;ma
     </aside>
   </div>
 </section>
+
+<!-- APARAT SHORTS PAGE -->
+<section id="shortsPage">
+  <div class="shorts-header">
+    <h1>Short Videos</h1>
+    <a class="aparat-open"
+       href="https://www.aparat.com/shorts"
+       target="_blank"
+       rel="noopener noreferrer">
+      ▶ Open Aparat Shorts
+    </a>
+  </div>
+
+  <div class="shorts-frame">
+    <iframe
+      src="https://www.aparat.com/shorts"
+      title="Aparat Short Videos"
+      loading="lazy"
+      allow="autoplay; fullscreen; picture-in-picture"
+      allowfullscreen>
+    </iframe>
+  </div>
+
+  <p class="shorts-note">
+    If Aparat does not display inside this page, use the Open Aparat Shorts button.
+  </p>
+</section>
+
 <footer>MG MUSIC · Official Music Videos</footer>
 </main>
 
@@ -306,6 +367,7 @@ const grid = document.getElementById("videoGrid");
 const pagination = document.getElementById("pagination");
 const homePage = document.getElementById("homePage");
 const watchPage = document.getElementById("watchPage");
+const shortsPage = document.getElementById("shortsPage");
 const player = document.getElementById("watchPlayer");
 const loading = document.getElementById("videoLoading");
 const playPause = document.getElementById("playPause");
@@ -519,7 +581,7 @@ function createPlaceholder(){
   return placeholder;
 }
 
-/* Return the thumbnail timestamp for each video */
+/* Thumbnail timestamp */
 function getThumbnailTime(video){
   return video.id===6 ? 60 : 1;
 }
@@ -687,6 +749,7 @@ function openVideo(id,autoplay=true,updateHistory=true){
   downloadStatus.textContent="";
   shareStatus.classList.remove("show");
   shareStatus.textContent="";
+  shortsPage.style.display="none";
   homePage.style.display="none";
   watchPage.style.display="block";
   player.pause();
@@ -730,8 +793,13 @@ function showHome(updateHistory=true){
   currentVideoId=null;
   closeWatchMenu();
   closeShareMenu();
+  shortsPage.style.display="none";
   watchPage.style.display="none";
   homePage.style.display="block";
+
+  document.querySelectorAll(".nav-link").forEach(item=>item.classList.remove("active"));
+  document.getElementById("homeNav").classList.add("active");
+
   if(updateHistory){
     const url=new URL(location.href);
     url.searchParams.delete("video");
@@ -739,6 +807,24 @@ function showHome(updateHistory=true){
   }
   window.scrollTo({top:0,behavior:"smooth"});
 }
+
+/* APARAT SHORTS NAVIGATION */
+function showShorts(){
+  player.pause();
+  closeWatchMenu();
+  closeShareMenu();
+
+  homePage.style.display="none";
+  watchPage.style.display="none";
+  shortsPage.style.display="block";
+
+  document.querySelectorAll(".nav-link").forEach(item=>item.classList.remove("active"));
+  document.getElementById("shortsNav").classList.add("active");
+
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+document.getElementById("shortsNav").onclick=showShorts;
 
 /* NAVIGATION */
 document.getElementById("backHome").onclick=()=>showHome();
