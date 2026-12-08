@@ -1,0 +1,891 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f0f0f">
+<title>MG MUSIC</title>
+
+<style>
+:root{
+  --bg:#0f0f0f;
+  --panel:#181818;
+  --hover:#272727;
+  --text:#f1f1f1;
+  --muted:#aaa;
+  --border:#303030;
+  --red:#ff0033;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,Helvetica,sans-serif;
+}
+button,input{font:inherit}
+button{color:inherit;cursor:pointer}
+
+/* HEADER */
+.topbar{
+  height:64px;
+  position:fixed;
+  top:0;left:0;right:0;
+  z-index:20;
+  background:#0f0f0f;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 24px;
+  gap:25px;
+}
+.left-head{
+  display:flex;
+  align-items:center;
+  gap:20px;
+  min-width:210px;
+}
+.icon-btn{
+  width:40px;height:40px;
+  border:0;border-radius:50%;
+  background:transparent;
+  font-size:22px;
+}
+.icon-btn:hover{background:#272727}
+.logo{
+  display:flex;align-items:center;gap:8px;
+  color:white;text-decoration:none;
+  font-size:20px;font-weight:800;
+  white-space:nowrap;
+}
+.logo-mark{
+  background:var(--red);
+  width:35px;height:25px;
+  border-radius:8px;
+  display:grid;place-items:center;
+  font-size:13px;
+}
+.search-area{
+  display:flex;align-items:center;
+  justify-content:center;
+  flex:1;max-width:680px;
+  gap:12px;
+}
+.searchbox{
+  height:42px;width:100%;
+  display:flex;overflow:hidden;
+  border:1px solid #303030;
+  border-radius:25px;background:#121212;
+}
+.searchbox:focus-within{border-color:#315b9b}
+.searchbox input{
+  flex:1;min-width:0;
+  background:transparent;border:0;
+  outline:0;color:white;
+  padding:0 18px;font-size:14px;
+}
+.searchbox button{
+  width:65px;border:0;
+  background:#222;font-size:19px;
+}
+.searchbox button:hover{background:#333}
+.mic{
+  width:40px;height:40px;
+  border:0;border-radius:50%;
+  background:#222;font-size:18px;
+}
+.right-head{display:flex;align-items:center;gap:12px}
+.profile{
+  width:34px;height:34px;
+  background:#693dbb;border-radius:50%;
+  display:grid;place-items:center;
+  font-weight:bold;
+}
+
+/* SIDEBAR */
+.sidebar{
+  position:fixed;top:64px;bottom:0;left:0;
+  width:225px;padding:13px 12px;
+  overflow:auto;z-index:10;
+  background:var(--bg);
+}
+.nav-link{
+  display:flex;align-items:center;
+  gap:22px;height:44px;
+  padding:0 13px;
+  border-radius:10px;
+  font-size:14px;cursor:pointer;
+}
+.nav-link:hover,.nav-link.active{background:#272727}
+.nav-icon{font-size:20px;width:22px;text-align:center}
+.nav-sep{height:1px;background:#303030;margin:13px 0}
+.nav-heading{padding:10px 13px;font-size:15px;font-weight:bold}
+.nav-caption{padding:12px;font-size:11px;color:#777;line-height:1.8}
+
+/* MAIN */
+.main{
+  margin-left:225px;
+  padding:80px 26px 40px;
+  min-height:100vh;
+}
+.chipbar{
+  position:sticky;top:64px;z-index:8;
+  display:flex;gap:10px;
+  padding:10px 0 17px;
+  background:#0f0f0f;
+  overflow-x:auto;
+  scrollbar-width:none;
+}
+.chip{
+  border:0;border-radius:8px;
+  padding:9px 14px;
+  background:#272727;
+  font-size:13px;white-space:nowrap;
+}
+.chip:hover{background:#393939}
+.chip.active{background:white;color:#111;font-weight:bold}
+
+/* TOP PAGINATION */
+.pagination-top{
+  display:flex;align-items:center;
+  gap:8px;flex-wrap:wrap;
+  margin:8px 0 24px;
+}
+.page-btn{
+  min-width:39px;height:37px;
+  padding:0 12px;
+  border:0;border-radius:8px;
+  background:#272727;
+  font-size:13px;
+}
+.page-btn:hover{background:#444}
+.page-btn.active{background:#f1f1f1;color:#111;font-weight:bold}
+.page-arrow{background:transparent;font-size:20px}
+.page-info{font-size:12px;color:#888;margin-left:8px}
+
+/* VIDEO GRID */
+.heading{
+  display:flex;align-items:center;
+  justify-content:space-between;
+  margin-bottom:22px;
+}
+.heading h1{font-size:20px;margin:0}
+.heading span{font-size:12px;color:#aaa}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:36px 18px;
+}
+.card{min-width:0;cursor:pointer}
+.thumb{
+  width:100%;aspect-ratio:16/9;
+  position:relative;overflow:hidden;
+  background:#222;border-radius:12px;
+}
+.thumb img{
+  width:100%;height:100%;
+  object-fit:cover;display:block;
+}
+.thumb-placeholder{
+  position:absolute;inset:0;
+  display:grid;place-items:center;
+  background:linear-gradient(140deg,#292929,#111);
+  font-size:23px;font-weight:bold;
+}
+.play-overlay{
+  position:absolute;inset:0;
+  display:grid;place-items:center;
+  background:#0005;opacity:0;
+  transition:.2s;
+}
+.play-overlay span{
+  width:50px;height:50px;
+  border-radius:50%;background:#000b;
+  display:grid;place-items:center;
+}
+.card:hover .play-overlay{opacity:1}
+.meta{display:flex;gap:12px;padding-top:12px}
+.avatar{
+  width:36px;height:36px;flex:0 0 36px;
+  border-radius:50%;background:#282828;
+  display:grid;place-items:center;font-weight:bold;
+}
+.meta-main{min-width:0}
+.meta h2{
+  margin:0 0 6px;font-size:14px;
+  line-height:1.5;font-weight:600;
+}
+.meta p{margin:4px 0;color:#aaa;font-size:12px}
+.more{margin-left:auto;color:#aaa;font-size:20px}
+
+/* WATCH PAGE */
+.watch-page{display:none}
+.back-home{
+  border:0;border-radius:20px;
+  padding:10px 16px;
+  background:#272727;margin:0 0 18px;
+}
+.back-home:hover{background:#3a3a3a}
+.watch-layout{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 350px;
+  gap:22px;
+}
+.watch-main{min-width:0}
+.video-frame{
+  width:100%;aspect-ratio:16/9;
+  background:black;border-radius:12px;overflow:hidden;
+}
+.video-frame video{
+  width:100%;height:100%;
+  object-fit:contain;display:block;
+}
+.watch-title{font-size:21px;margin:17px 0 12px}
+.channel-row{
+  display:flex;align-items:center;
+  gap:12px;padding:10px 0 18px;
+}
+.channel-avatar{
+  width:42px;height:42px;
+  border-radius:50%;background:#693dbb;
+  display:grid;place-items:center;font-weight:bold;
+}
+.channel-row p{font-size:12px;color:#aaa;margin:5px 0}
+.description{
+  background:#272727;border-radius:12px;
+  padding:15px;font-size:13px;line-height:1.8;
+}
+.related-title{font-size:16px;margin:0 0 16px}
+.related-card{
+  display:flex;gap:10px;
+  margin-bottom:14px;cursor:pointer;
+}
+.related-card img{
+  width:150px;aspect-ratio:16/9;
+  object-fit:cover;border-radius:8px;
+  background:#252525;flex-shrink:0;
+}
+.related-info{min-width:0}
+.related-info strong{
+  font-size:13px;line-height:1.5;display:block;
+}
+.related-info span{
+  display:block;color:#aaa;
+  font-size:11px;margin-top:6px;
+}
+.empty{display:none;text-align:center;padding:65px;color:#aaa}
+footer{
+  border-top:1px solid #292929;
+  color:#777;text-align:center;
+  padding:25px;margin-top:50px;font-size:12px;
+}
+
+@media(min-width:1500px){
+  .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:1100px){
+  .sidebar{width:75px}
+  .nav-link{justify-content:center;padding:0}
+  .nav-link span:last-child,.nav-heading,.nav-caption,.nav-sep{display:none}
+  .main{margin-left:75px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .watch-layout{grid-template-columns:1fr}
+}
+@media(max-width:650px){
+  .topbar{height:56px;padding:0 12px;gap:8px}
+  .left-head{min-width:auto}
+  .logo{font-size:17px}
+  .logo-mark{width:30px}
+  .right-head{gap:4px}
+  .right-head .create,.right-head .notify{display:none}
+  .sidebar{display:none}
+  .main{margin:0;padding:67px 12px 30px}
+  .chipbar{top:56px}
+  .grid{grid-template-columns:1fr;gap:25px}
+  .watch-layout{grid-template-columns:1fr}
+  .watch-title{font-size:18px}
+  .related-card img{width:130px}
+  .page-info{width:100%;margin:4px 0}
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <div class="left-head">
+    <button class="icon-btn" id="menuToggle">☰</button>
+    <a class="logo" href="#" id="logoHome">
+      <span class="logo-mark">MG</span>
+      <span>MG MUSIC</span>
+    </a>
+  </div>
+
+  <div class="search-area">
+    <form class="searchbox" id="searchForm">
+      <input id="searchInput" type="search" placeholder="Search videos...">
+      <button type="submit">⌕</button>
+    </form>
+  </div>
+
+  <div class="right-head">
+    <button class="icon-btn create">＋</button>
+    <button class="icon-btn notify">♧</button>
+    <div class="profile">MG</div>
+  </div>
+</header>
+
+<aside class="sidebar">
+  <div class="nav-link active" id="homeNav">
+    <span class="nav-icon">⌂</span><span>Home</span>
+  </div>
+  <div class="nav-link" id="videosNav">
+    <span class="nav-icon">▶</span><span>Videos</span>
+  </div>
+  <div class="nav-link">
+    <span class="nav-icon">♫</span><span>Music</span>
+  </div>
+  <div class="nav-sep"></div>
+  <div class="nav-heading">You ›</div>
+  <div class="nav-link"><span class="nav-icon">▣</span><span>Library</span></div>
+  <div class="nav-link"><span class="nav-icon">◷</span><span>History</span></div>
+  <div class="nav-sep"></div>
+  <div class="nav-caption">Welcome to MG MUSIC.<br>Your music videos in one place.</div>
+</aside>
+
+<main class="main">
+
+<section id="homePage">
+
+  <div class="chipbar">
+    <button class="chip active" data-filter="all">All</button>
+    <button class="chip" data-filter="recent">Recently added</button>
+  </div>
+
+  <div class="pagination-top" id="pagination"></div>
+
+  <div class="heading">
+    <h1>Recommended Videos</h1>
+    <span id="videoCount"></span>
+  </div>
+
+  <section class="grid" id="videoGrid"></section>
+
+  <div class="empty" id="empty">No videos found.</div>
+
+</section>
+
+<section class="watch-page" id="watchPage">
+
+  <button class="back-home" id="backHome">← Back to Home</button>
+
+  <div class="watch-layout">
+
+    <div class="watch-main">
+      <div class="video-frame">
+        <video id="watchPlayer" controls playsinline></video>
+      </div>
+
+      <h1 class="watch-title" id="watchTitle"></h1>
+
+      <div class="channel-row">
+        <div class="channel-avatar">MG</div>
+        <div>
+          <strong>MG MUSIC</strong>
+          <p>Official Music Channel</p>
+        </div>
+      </div>
+
+      <div class="description" id="watchDescription">
+        Welcome to MG MUSIC! Enjoy our official music videos.
+      </div>
+    </div>
+
+    <aside>
+      <h3 class="related-title">Related Videos</h3>
+      <div id="relatedVideos"></div>
+    </aside>
+
+  </div>
+</section>
+
+<footer>MG MUSIC · Official Music Videos</footer>
+
+</main>
+
+<script>
+
+/* ===================================
+   ADD YOUR VIDEOS HERE
+   Each video needs a unique ID, title
+   and direct cloud storage MP4 link.
+=================================== */
+
+const videos = [
+
+  {
+    id:1,
+    title:"Music Video 1",
+    url:"https://sas.amin.parminstorage.ir/mybuket/music-video1.mp4"
+  },
+
+  {
+    id:2,
+    title:"Music Video 2",
+    url:"https://sas.amin.parminstorage.ir/mybuket/music-video2.mp4"
+  },
+
+  {
+    id:3,
+    title:"Music Video 3",
+    url:"https://sas.amin.parminstorage.ir/mybuket/music-video3.mp4"
+  },
+
+  {
+    id:4,
+    title:"Music Video 4",
+    url:"https://sas.amin.parminstorage.ir/mybuket/music-video4.mp4"
+  }
+
+];
+
+/* SETTINGS */
+
+const VIDEOS_PER_PAGE = 9;
+
+let currentPage = 1;
+let currentVideoId = null;
+let searchQuery = "";
+let activeFilter = "all";
+
+const thumbnails = {};
+
+const grid = document.getElementById("videoGrid");
+const pagination = document.getElementById("pagination");
+const homePage = document.getElementById("homePage");
+const watchPage = document.getElementById("watchPage");
+const player = document.getElementById("watchPlayer");
+
+/* GET FILTERED VIDEOS */
+
+function getFilteredVideos(){
+
+  return videos.filter(video => {
+
+    const matchesSearch =
+      video.title.toLowerCase().includes(searchQuery);
+
+    return matchesSearch;
+
+  });
+
+}
+
+/* RENDER HOME */
+
+function renderHome(){
+
+  const filtered = getFilteredVideos();
+
+  const totalPages = Math.max(
+    1,
+    Math.ceil(filtered.length / VIDEOS_PER_PAGE)
+  );
+
+  currentPage = Math.min(currentPage,totalPages);
+
+  const start = (currentPage - 1) * VIDEOS_PER_PAGE;
+
+  const pageVideos = filtered.slice(
+    start,
+    start + VIDEOS_PER_PAGE
+  );
+
+  document.getElementById("videoCount").textContent =
+    filtered.length + " videos";
+
+  grid.innerHTML = "";
+
+  pageVideos.forEach(video => {
+
+    const card = document.createElement("article");
+    card.className = "card";
+
+    const thumb = document.createElement("div");
+    thumb.className = "thumb";
+
+    const placeholder = document.createElement("div");
+    placeholder.className = "thumb-placeholder";
+    placeholder.textContent = "MG MUSIC";
+
+    const img = document.createElement("img");
+    img.alt = video.title;
+
+    if(thumbnails[video.id]){
+      img.src = thumbnails[video.id];
+      placeholder.style.display = "none";
+    }
+
+    const overlay = document.createElement("div");
+    overlay.className = "play-overlay";
+    overlay.innerHTML = "<span>▶</span>";
+
+    thumb.append(placeholder,img,overlay);
+
+    const meta = document.createElement("div");
+    meta.className = "meta";
+
+    meta.innerHTML = `
+      <div class="avatar">MG</div>
+      <div class="meta-main">
+        <h2></h2>
+        <p>MG MUSIC</p>
+        <p>Official Music Video</p>
+      </div>
+      <span class="more">⋮</span>
+    `;
+
+    meta.querySelector("h2").textContent = video.title;
+
+    card.append(thumb,meta);
+
+    card.addEventListener("click",()=>{
+      openVideo(video.id);
+    });
+
+    grid.appendChild(card);
+
+  });
+
+  document.getElementById("empty").style.display =
+    filtered.length ? "none" : "block";
+
+  renderPagination(totalPages);
+
+}
+
+/* PAGINATION AT THE TOP */
+
+function renderPagination(totalPages){
+
+  pagination.innerHTML = "";
+
+  if(totalPages <= 1) return;
+
+  if(currentPage > 1){
+    const previous = document.createElement("button");
+    previous.className = "page-btn page-arrow";
+    previous.textContent = "‹";
+    previous.title = "Previous page";
+
+    previous.onclick = ()=>{
+      currentPage--;
+      renderHome();
+      window.scrollTo({top:0,behavior:"smooth"});
+    };
+
+    pagination.appendChild(previous);
+  }
+
+  for(let page=1;page<=totalPages;page++){
+
+    const button = document.createElement("button");
+
+    button.className =
+      "page-btn" + (page===currentPage ? " active" : "");
+
+    button.textContent = page;
+
+    button.onclick = ()=>{
+      currentPage = page;
+      renderHome();
+      window.scrollTo({top:0,behavior:"smooth"});
+    };
+
+    pagination.appendChild(button);
+
+  }
+
+  if(currentPage < totalPages){
+
+    const next = document.createElement("button");
+    next.className = "page-btn page-arrow";
+    next.textContent = "›";
+    next.title = "Next page";
+
+    next.onclick = ()=>{
+      currentPage++;
+      renderHome();
+      window.scrollTo({top:0,behavior:"smooth"});
+    };
+
+    pagination.appendChild(next);
+  }
+
+  const info = document.createElement("span");
+  info.className = "page-info";
+  info.textContent = "Page " + currentPage + " of " + totalPages;
+
+  pagination.appendChild(info);
+
+}
+
+/* CAPTURE FIRST VIDEO FRAME */
+
+function loadThumbnail(video){
+
+  if(thumbnails[video.id]) return;
+
+  const probe = document.createElement("video");
+
+  probe.muted = true;
+  probe.preload = "auto";
+  probe.crossOrigin = "anonymous";
+  probe.src = video.url;
+
+  probe.addEventListener("loadeddata",()=>{
+
+    try{
+
+      const canvas = document.createElement("canvas");
+
+      canvas.width = probe.videoWidth;
+      canvas.height = probe.videoHeight;
+
+      const context = canvas.getContext("2d");
+
+      context.drawImage(
+        probe,0,0,canvas.width,canvas.height
+      );
+
+      thumbnails[video.id] =
+        canvas.toDataURL("image/jpeg",0.85);
+
+      probe.removeAttribute("src");
+      probe.load();
+
+      renderHome();
+
+    }catch(error){
+
+      console.warn("Thumbnail unavailable. Check storage CORS.",error);
+
+    }
+
+  },{once:true});
+
+  probe.load();
+
+}
+
+/* OPEN VIDEO PAGE */
+
+function openVideo(id,autoplay=true,updateHistory=true){
+
+  const video = videos.find(v=>String(v.id)===String(id));
+
+  if(!video) return;
+
+  currentVideoId = video.id;
+
+  homePage.style.display = "none";
+  watchPage.style.display = "block";
+
+  player.pause();
+  player.src = video.url;
+  player.load();
+
+  document.getElementById("watchTitle").textContent =
+    video.title;
+
+  const related = document.getElementById("relatedVideos");
+
+  related.innerHTML = "";
+
+  videos
+    .filter(v=>v.id!==video.id)
+    .forEach(other=>{
+
+      const item = document.createElement("div");
+      item.className = "related-card";
+
+      const img = document.createElement("img");
+      img.alt = other.title;
+
+      if(thumbnails[other.id]){
+        img.src = thumbnails[other.id];
+      }
+
+      const info = document.createElement("div");
+      info.className = "related-info";
+
+      const title = document.createElement("strong");
+      title.textContent = other.title;
+
+      const channel = document.createElement("span");
+      channel.textContent = "MG MUSIC";
+
+      const label = document.createElement("span");
+      label.textContent = "Official Music Video";
+
+      info.append(title,channel,label);
+      item.append(img,info);
+
+      item.onclick = ()=>{
+        openVideo(other.id);
+      };
+
+      related.appendChild(item);
+
+      loadThumbnail(other);
+
+    });
+
+  if(updateHistory){
+
+    const url = new URL(location.href);
+
+    url.searchParams.set("video",video.id);
+
+    history.pushState(
+      {video:video.id},
+      "",
+      url
+    );
+
+  }
+
+  window.scrollTo({top:0,behavior:"smooth"});
+
+  if(autoplay){
+    player.play().catch(()=>{});
+  }
+
+}
+
+/* RETURN HOME */
+
+function showHome(updateHistory=true){
+
+  player.pause();
+  player.removeAttribute("src");
+  player.load();
+
+  currentVideoId = null;
+
+  watchPage.style.display = "none";
+  homePage.style.display = "block";
+
+  if(updateHistory){
+
+    history.pushState(
+      {home:true},
+      "",
+      location.pathname
+    );
+
+  }
+
+  window.scrollTo({top:0,behavior:"smooth"});
+
+}
+
+/* NAVIGATION */
+
+document.getElementById("backHome").onclick = ()=>{
+  showHome();
+};
+
+document.getElementById("homeNav").onclick = ()=>{
+  showHome();
+};
+
+document.getElementById("videosNav").onclick = ()=>{
+  showHome();
+};
+
+document.getElementById("logoHome").onclick = event=>{
+  event.preventDefault();
+  showHome();
+};
+
+/* SEARCH */
+
+document.getElementById("searchForm").addEventListener("submit",event=>{
+
+  event.preventDefault();
+
+  searchQuery =
+    document.getElementById("searchInput")
+    .value.trim().toLowerCase();
+
+  currentPage = 1;
+
+  renderHome();
+
+});
+
+document.getElementById("searchInput").addEventListener("input",event=>{
+
+  searchQuery = event.target.value.trim().toLowerCase();
+
+  currentPage = 1;
+
+  renderHome();
+
+});
+
+/* BROWSER BACK AND FORWARD */
+
+window.addEventListener("popstate",()=>{
+
+  const id =
+    new URLSearchParams(location.search).get("video");
+
+  if(id){
+    openVideo(id,false,false);
+  }else{
+    showHome(false);
+  }
+
+});
+
+/* DIRECT VIDEO LINK */
+
+const initialVideo =
+  new URLSearchParams(location.search).get("video");
+
+if(initialVideo){
+  openVideo(initialVideo,false,false);
+}
+
+/* MOBILE / SIDEBAR */
+
+document.getElementById("menuToggle").onclick = ()=>{
+
+  document.querySelector(".sidebar").classList.toggle("hidden");
+
+};
+
+const sidebarStyle = document.createElement("style");
+
+sidebarStyle.textContent = `
+.sidebar.hidden{display:none}
+.sidebar.hidden + .main{margin-left:0}
+`;
+
+document.head.appendChild(sidebarStyle);
+
+/* INITIAL LOAD */
+
+renderHome();
+
+videos.forEach(video=>{
+  loadThumbnail(video);
+});
+
+</script>
+
+</body>
+</html>
