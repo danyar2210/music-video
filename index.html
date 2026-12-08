@@ -126,15 +126,18 @@ button{color:inherit;cursor:pointer}
   width:100%;aspect-ratio:16/9;position:relative;
   overflow:hidden;background:#222;border-radius:12px;
 }
-.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb img{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;display:block;z-index:1;
+}
 .thumb-placeholder{
   position:absolute;inset:0;display:grid;place-items:center;
   background:linear-gradient(140deg,#292929,#111);
-  font-size:23px;font-weight:bold;
+  font-size:23px;font-weight:bold;z-index:0;
 }
 .play-overlay{
   position:absolute;inset:0;display:grid;place-items:center;
-  background:#0005;opacity:0;transition:.2s;
+  background:#0005;opacity:0;transition:.2s;z-index:2;
 }
 .play-overlay span{
   width:50px;height:50px;border-radius:50%;background:#000b;
@@ -221,9 +224,18 @@ button{color:inherit;cursor:pointer}
 }
 .related-title{font-size:16px;margin:0 0 16px}
 .related-card{display:flex;gap:10px;margin-bottom:14px;cursor:pointer}
-.related-card img{
-  width:150px;aspect-ratio:16/9;object-fit:cover;
-  border-radius:8px;background:#252525;flex-shrink:0;
+.related-thumb{
+  position:relative;width:150px;aspect-ratio:16/9;
+  flex-shrink:0;overflow:hidden;border-radius:8px;background:#252525;
+}
+.related-thumb img{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;display:block;z-index:1;
+}
+.related-placeholder{
+  position:absolute;inset:0;display:grid;place-items:center;
+  background:linear-gradient(140deg,#292929,#111);
+  color:white;font-size:13px;font-weight:bold;
 }
 .related-info{min-width:0}
 .related-info strong{font-size:13px;line-height:1.5;display:block}
@@ -259,9 +271,8 @@ footer{
   .grid{grid-template-columns:1fr;gap:25px}
   .watch-layout{grid-template-columns:1fr}
   .watch-title{font-size:18px}
-  .related-card img{width:130px}
+  .related-thumb{width:130px}
   .page-info{width:100%;margin:4px 0}
-
   .custom-controls{gap:6px;padding:9px 5px}
   .control-btn{min-width:35px;height:35px;font-size:14px}
   .control-btn.seek-btn{min-width:48px;font-size:12px}
@@ -274,7 +285,7 @@ footer{
 
 <header class="topbar">
   <div class="left-head">
-    <button class="icon-btn" id="menuToggle">☰</button>
+    <button class="icon-btn" id="menuToggle" aria-label="Toggle menu">☰</button>
     <a class="logo" href="#" id="logoHome">
       <span class="logo-mark">MG</span>
       <span>MG MUSIC</span>
@@ -284,13 +295,13 @@ footer{
   <div class="search-area">
     <form class="searchbox" id="searchForm">
       <input id="searchInput" type="search" placeholder="Search videos...">
-      <button type="submit">⌕</button>
+      <button type="submit" aria-label="Search">⌕</button>
     </form>
   </div>
 
   <div class="right-head">
-    <button class="icon-btn create">＋</button>
-    <button class="icon-btn notify">♧</button>
+    <button class="icon-btn create" aria-label="Create">＋</button>
+    <button class="icon-btn notify" aria-label="Notifications">♧</button>
     <div class="profile">MG</div>
   </div>
 </header>
@@ -346,27 +357,13 @@ footer{
       </div>
 
       <div class="custom-controls">
-
-        <button class="control-btn" id="playPause"
-          title="Play / Pause" aria-label="Play">▶</button>
-
-        <button class="control-btn seek-btn" id="back10"
-          title="Back 10 seconds" aria-label="Back 10 seconds">↶ 10</button>
-
-        <button class="control-btn seek-btn" id="forward10"
-          title="Forward 10 seconds" aria-label="Forward 10 seconds">10 ↷</button>
-
+        <button class="control-btn" id="playPause" title="Play / Pause" aria-label="Play">▶</button>
+        <button class="control-btn seek-btn" id="back10" title="Back 10 seconds" aria-label="Back 10 seconds">↶ 10</button>
+        <button class="control-btn seek-btn" id="forward10" title="Forward 10 seconds" aria-label="Forward 10 seconds">10 ↷</button>
         <span class="video-time" id="currentTime">0:00</span>
-
-        <input type="range" id="videoProgress"
-          min="0" max="100" value="0" step="0.1"
-          aria-label="Video progress">
-
+        <input type="range" id="videoProgress" min="0" max="100" value="0" step="0.1" aria-label="Video progress">
         <span class="video-time" id="duration">0:00</span>
-
-        <button class="control-btn" id="muteButton"
-          title="Mute / Unmute" aria-label="Mute">🔊</button>
-
+        <button class="control-btn" id="muteButton" title="Mute / Unmute" aria-label="Mute">🔊</button>
       </div>
 
       <h1 class="watch-title" id="watchTitle"></h1>
@@ -395,43 +392,46 @@ footer{
 </main>
 
 <script>
-
-/* VIDEOS */
+/* VIDEOS
+   IMPORTANT:
+   Upload the JPG thumbnail files to the same folder on your server.
+   If your images are stored elsewhere, change the thumbnail URLs below.
+*/
 
 const videos = [
   {
     id:1,
     title:"Music Video 1",
-    url:"https://sas.amin.parminstorage.ir/mybuket/music-video1.mp4"
+    url:"https://sas.amin.parminstorage.ir/mybuket/music-video1.mp4",
+    thumbnail:"https://sas.amin.parminstorage.ir/mybuket/music-video1.jpg"
   },
   {
     id:2,
     title:"Music Video 2",
-    url:"https://sas.amin.parminstorage.ir/mybuket/music-video2.mp4"
+    url:"https://sas.amin.parminstorage.ir/mybuket/music-video2.mp4",
+    thumbnail:"https://sas.amin.parminstorage.ir/mybuket/music-video2.jpg"
   },
   {
     id:3,
     title:"Music Video 3",
-    url:"https://sas.amin.parminstorage.ir/mybuket/music-video3.mp4"
+    url:"https://sas.amin.parminstorage.ir/mybuket/music-video3.mp4",
+    thumbnail:"https://sas.amin.parminstorage.ir/mybuket/music-video3.jpg"
   },
   {
     id:4,
     title:"Music Video 4",
-    url:"https://sas.amin.parminstorage.ir/mybuket/music-video4.mp4"
+    url:"https://sas.amin.parminstorage.ir/mybuket/music-video4.mp4",
+    thumbnail:"https://sas.amin.parminstorage.ir/mybuket/music-video4.jpg"
   }
 ];
 
 /* SETTINGS */
-
 const VIDEOS_PER_PAGE = 9;
 
 let currentPage = 1;
 let currentVideoId = null;
 let searchQuery = "";
-let activeFilter = "all";
 let isSeeking = false;
-
-const thumbnails = {};
 
 const grid = document.getElementById("videoGrid");
 const pagination = document.getElementById("pagination");
@@ -439,8 +439,7 @@ const homePage = document.getElementById("homePage");
 const watchPage = document.getElementById("watchPage");
 const player = document.getElementById("watchPlayer");
 
-/* CUSTOM PLAYER CONTROLS */
-
+/* PLAYER CONTROLS */
 const loading = document.getElementById("videoLoading");
 const playPause = document.getElementById("playPause");
 const back10 = document.getElementById("back10");
@@ -483,10 +482,7 @@ back10.onclick = ()=>{
 
 forward10.onclick = ()=>{
   if(Number.isFinite(player.duration)){
-    player.currentTime = Math.min(
-      player.duration,
-      player.currentTime + 10
-    );
+    player.currentTime = Math.min(player.duration,player.currentTime + 10);
   }
 };
 
@@ -497,10 +493,7 @@ muteButton.onclick = ()=>{
 
 function updateMuteButton(){
   muteButton.textContent = player.muted ? "🔇" : "🔊";
-  muteButton.setAttribute(
-    "aria-label",
-    player.muted ? "Unmute" : "Mute"
-  );
+  muteButton.setAttribute("aria-label",player.muted ? "Unmute" : "Mute");
 }
 
 player.addEventListener("volumechange",updateMuteButton);
@@ -515,16 +508,13 @@ player.addEventListener("timeupdate",()=>{
 progress.addEventListener("input",()=>{
   isSeeking = true;
   if(Number.isFinite(player.duration) && player.duration > 0){
-    currentTimeText.textContent = formatTime(
-      Number(progress.value) / 100 * player.duration
-    );
+    currentTimeText.textContent = formatTime(Number(progress.value) / 100 * player.duration);
   }
 });
 
 progress.addEventListener("change",()=>{
   if(Number.isFinite(player.duration) && player.duration > 0){
-    player.currentTime =
-      Number(progress.value) / 100 * player.duration;
+    player.currentTime = Number(progress.value) / 100 * player.duration;
   }
   isSeeking = false;
 });
@@ -546,17 +536,9 @@ player.addEventListener("loadstart",()=>{
   progress.value = 0;
 });
 
-player.addEventListener("waiting",()=>{
-  loading.classList.add("show");
-});
-
-player.addEventListener("playing",()=>{
-  loading.classList.remove("show");
-});
-
-player.addEventListener("canplay",()=>{
-  loading.classList.remove("show");
-});
+player.addEventListener("waiting",()=>loading.classList.add("show"));
+player.addEventListener("playing",()=>loading.classList.remove("show"));
+player.addEventListener("canplay",()=>loading.classList.remove("show"));
 
 player.addEventListener("error",()=>{
   loading.classList.remove("show");
@@ -571,67 +553,71 @@ player.addEventListener("emptied",()=>{
   updatePlayButton();
 });
 
-/* FILTER VIDEOS */
-
+/* FILTER */
 function getFilteredVideos(){
-  return videos.filter(video=>{
-    return video.title.toLowerCase().includes(searchQuery);
-  });
+  return videos.filter(video=>video.title.toLowerCase().includes(searchQuery));
 }
 
-/* RENDER HOME */
+/* THUMBNAIL IMAGE CREATION */
+function createThumbnail(video){
+  const wrapper = document.createElement("div");
+  wrapper.className = "thumb";
 
+  const placeholder = document.createElement("div");
+  placeholder.className = "thumb-placeholder";
+  placeholder.textContent = "MG MUSIC";
+
+  const img = document.createElement("img");
+  img.alt = video.title;
+  img.loading = "lazy";
+  img.decoding = "async";
+
+  img.onload = ()=>{
+    placeholder.style.display = "none";
+    img.style.display = "block";
+  };
+
+  img.onerror = ()=>{
+    img.removeAttribute("src");
+    img.style.display = "none";
+    placeholder.style.display = "grid";
+  };
+
+  if(video.thumbnail){
+    img.src = video.thumbnail;
+  }else{
+    img.style.display = "none";
+  }
+
+  const overlay = document.createElement("div");
+  overlay.className = "play-overlay";
+  overlay.innerHTML = "<span>▶</span>";
+
+  wrapper.append(placeholder,img,overlay);
+  return wrapper;
+}
+
+/* HOME RENDER */
 function renderHome(){
-
   const filtered = getFilteredVideos();
 
-  const totalPages = Math.max(
-    1,
-    Math.ceil(filtered.length / VIDEOS_PER_PAGE)
-  );
-
+  const totalPages = Math.max(1,Math.ceil(filtered.length / VIDEOS_PER_PAGE));
   currentPage = Math.min(currentPage,totalPages);
 
   const start = (currentPage - 1) * VIDEOS_PER_PAGE;
+  const pageVideos = filtered.slice(start,start + VIDEOS_PER_PAGE);
 
-  const pageVideos = filtered.slice(
-    start,start + VIDEOS_PER_PAGE
-  );
-
-  document.getElementById("videoCount").textContent =
-    filtered.length + " videos";
-
+  document.getElementById("videoCount").textContent = filtered.length + " videos";
   grid.innerHTML = "";
 
   pageVideos.forEach(video=>{
-
     const card = document.createElement("article");
     card.className = "card";
 
-    const thumb = document.createElement("div");
-    thumb.className = "thumb";
-
-    const placeholder = document.createElement("div");
-    placeholder.className = "thumb-placeholder";
-    placeholder.textContent = "MG MUSIC";
-
-    const img = document.createElement("img");
-    img.alt = video.title;
-
-    if(thumbnails[video.id]){
-      img.src = thumbnails[video.id];
-      placeholder.style.display = "none";
-    }
-
-    const overlay = document.createElement("div");
-    overlay.className = "play-overlay";
-    overlay.innerHTML = "<span>▶</span>";
-
-    thumb.append(placeholder,img,overlay);
+    const thumb = createThumbnail(video);
 
     const meta = document.createElement("div");
     meta.className = "meta";
-
     meta.innerHTML = `
       <div class="avatar">MG</div>
       <div class="meta-main">
@@ -643,29 +629,19 @@ function renderHome(){
     `;
 
     meta.querySelector("h2").textContent = video.title;
-
     card.append(thumb,meta);
 
-    card.addEventListener("click",()=>{
-      openVideo(video.id);
-    });
-
+    card.addEventListener("click",()=>openVideo(video.id));
     grid.appendChild(card);
-
   });
 
-  document.getElementById("empty").style.display =
-    filtered.length ? "none" : "block";
-
+  document.getElementById("empty").style.display = filtered.length ? "none" : "block";
   renderPagination(totalPages);
 }
 
 /* PAGINATION */
-
 function renderPagination(totalPages){
-
   pagination.innerHTML = "";
-
   if(totalPages <= 1) return;
 
   if(currentPage > 1){
@@ -673,112 +649,82 @@ function renderPagination(totalPages){
     previous.className = "page-btn page-arrow";
     previous.textContent = "‹";
     previous.title = "Previous page";
-
     previous.onclick = ()=>{
       currentPage--;
       renderHome();
       window.scrollTo({top:0,behavior:"smooth"});
     };
-
     pagination.appendChild(previous);
   }
 
   for(let page=1;page<=totalPages;page++){
-
     const button = document.createElement("button");
-
-    button.className =
-      "page-btn" + (page===currentPage ? " active" : "");
-
+    button.className = "page-btn" + (page===currentPage ? " active" : "");
     button.textContent = page;
-
     button.onclick = ()=>{
       currentPage = page;
       renderHome();
       window.scrollTo({top:0,behavior:"smooth"});
     };
-
     pagination.appendChild(button);
   }
 
   if(currentPage < totalPages){
-
     const next = document.createElement("button");
     next.className = "page-btn page-arrow";
     next.textContent = "›";
     next.title = "Next page";
-
     next.onclick = ()=>{
       currentPage++;
       renderHome();
       window.scrollTo({top:0,behavior:"smooth"});
     };
-
     pagination.appendChild(next);
   }
 
   const info = document.createElement("span");
   info.className = "page-info";
   info.textContent = "Page " + currentPage + " of " + totalPages;
-
   pagination.appendChild(info);
 }
 
-/* VIDEO THUMBNAILS */
+/* RELATED VIDEOS */
+function createRelatedThumbnail(video){
+  const wrapper = document.createElement("div");
+  wrapper.className = "related-thumb";
 
-function loadThumbnail(video){
+  const placeholder = document.createElement("div");
+  placeholder.className = "related-placeholder";
+  placeholder.textContent = "MG MUSIC";
 
-  if(thumbnails[video.id]) return;
+  const img = document.createElement("img");
+  img.alt = video.title;
+  img.loading = "lazy";
+  img.decoding = "async";
 
-  const probe = document.createElement("video");
+  img.onload = ()=>{
+    placeholder.style.display = "none";
+  };
 
-  probe.muted = true;
-  probe.preload = "auto";
-  probe.crossOrigin = "anonymous";
-  probe.src = video.url;
+  img.onerror = ()=>{
+    img.removeAttribute("src");
+    img.style.display = "none";
+    placeholder.style.display = "grid";
+  };
 
-  probe.addEventListener("loadeddata",()=>{
+  if(video.thumbnail){
+    img.src = video.thumbnail;
+  }else{
+    img.style.display = "none";
+  }
 
-    try{
-
-      const canvas = document.createElement("canvas");
-
-      canvas.width = probe.videoWidth;
-      canvas.height = probe.videoHeight;
-
-      const context = canvas.getContext("2d");
-
-      context.drawImage(probe,0,0,canvas.width,canvas.height);
-
-      thumbnails[video.id] =
-        canvas.toDataURL("image/jpeg",0.85);
-
-      probe.removeAttribute("src");
-      probe.load();
-
-      renderHome();
-
-    }catch(error){
-
-      console.warn("Thumbnail unavailable. Check storage CORS.",error);
-
-    }
-
-  },{once:true});
-
-  probe.addEventListener("error",()=>{
-    console.warn("Could not load thumbnail:",video.id);
-  },{once:true});
-
-  probe.load();
+  wrapper.append(placeholder,img);
+  return wrapper;
 }
 
 /* OPEN VIDEO */
-
 function openVideo(id,autoplay=true,updateHistory=true){
-
   const video = videos.find(v=>String(v.id)===String(id));
-
   if(!video) return;
 
   currentVideoId = video.id;
@@ -792,61 +738,40 @@ function openVideo(id,autoplay=true,updateHistory=true){
 
   updatePlayButton();
 
-  document.getElementById("watchTitle").textContent =
-    video.title;
+  document.getElementById("watchTitle").textContent = video.title;
 
   const related = document.getElementById("relatedVideos");
-
   related.innerHTML = "";
 
-  videos
-    .filter(v=>v.id!==video.id)
-    .forEach(other=>{
+  videos.filter(v=>v.id!==video.id).forEach(other=>{
+    const item = document.createElement("div");
+    item.className = "related-card";
 
-      const item = document.createElement("div");
-      item.className = "related-card";
+    const thumb = createRelatedThumbnail(other);
 
-      const img = document.createElement("img");
-      img.alt = other.title;
+    const info = document.createElement("div");
+    info.className = "related-info";
 
-      if(thumbnails[other.id]){
-        img.src = thumbnails[other.id];
-      }
+    const title = document.createElement("strong");
+    title.textContent = other.title;
 
-      const info = document.createElement("div");
-      info.className = "related-info";
+    const channel = document.createElement("span");
+    channel.textContent = "MG MUSIC";
 
-      const title = document.createElement("strong");
-      title.textContent = other.title;
+    const label = document.createElement("span");
+    label.textContent = "Official Music Video";
 
-      const channel = document.createElement("span");
-      channel.textContent = "MG MUSIC";
+    info.append(title,channel,label);
+    item.append(thumb,info);
 
-      const label = document.createElement("span");
-      label.textContent = "Official Music Video";
-
-      info.append(title,channel,label);
-      item.append(img,info);
-
-      item.onclick = ()=>{
-        openVideo(other.id);
-      };
-
-      related.appendChild(item);
-
-      loadThumbnail(other);
-    });
+    item.onclick = ()=>openVideo(other.id);
+    related.appendChild(item);
+  });
 
   if(updateHistory){
-
     const url = new URL(location.href);
     url.searchParams.set("video",video.id);
-
-    history.pushState(
-      {video:video.id},
-      "",
-      url
-    );
+    history.pushState({video:video.id},"",url);
   }
 
   window.scrollTo({top:0,behavior:"smooth"});
@@ -857,45 +782,28 @@ function openVideo(id,autoplay=true,updateHistory=true){
 }
 
 /* HOME */
-
 function showHome(updateHistory=true){
-
   player.pause();
   player.removeAttribute("src");
   player.load();
 
   currentVideoId = null;
-
   watchPage.style.display = "none";
   homePage.style.display = "block";
 
   if(updateHistory){
     const url = new URL(location.href);
     url.searchParams.delete("video");
-
-    history.pushState(
-      {home:true},
-      "",
-      url
-    );
+    history.pushState({home:true},"",url);
   }
 
   window.scrollTo({top:0,behavior:"smooth"});
 }
 
 /* NAVIGATION */
-
-document.getElementById("backHome").onclick = ()=>{
-  showHome();
-};
-
-document.getElementById("homeNav").onclick = ()=>{
-  showHome();
-};
-
-document.getElementById("videosNav").onclick = ()=>{
-  showHome();
-};
+document.getElementById("backHome").onclick = ()=>showHome();
+document.getElementById("homeNav").onclick = ()=>showHome();
+document.getElementById("videosNav").onclick = ()=>showHome();
 
 document.getElementById("logoHome").onclick = event=>{
   event.preventDefault();
@@ -903,34 +811,22 @@ document.getElementById("logoHome").onclick = event=>{
 };
 
 /* SEARCH */
-
 document.getElementById("searchForm").addEventListener("submit",event=>{
-
   event.preventDefault();
-
-  searchQuery =
-    document.getElementById("searchInput")
-    .value.trim().toLowerCase();
-
+  searchQuery = document.getElementById("searchInput").value.trim().toLowerCase();
   currentPage = 1;
   renderHome();
 });
 
 document.getElementById("searchInput").addEventListener("input",event=>{
-
   searchQuery = event.target.value.trim().toLowerCase();
-
   currentPage = 1;
   renderHome();
 });
 
 /* BROWSER HISTORY */
-
 window.addEventListener("popstate",()=>{
-
-  const id =
-    new URLSearchParams(location.search).get("video");
-
+  const id = new URLSearchParams(location.search).get("video");
   if(id){
     openVideo(id,false,false);
   }else{
@@ -939,40 +835,27 @@ window.addEventListener("popstate",()=>{
 });
 
 /* DIRECT VIDEO LINK */
-
-const initialVideo =
-  new URLSearchParams(location.search).get("video");
-
+const initialVideo = new URLSearchParams(location.search).get("video");
 if(initialVideo){
   openVideo(initialVideo,false,false);
 }
 
 /* SIDEBAR */
-
 document.getElementById("menuToggle").onclick = ()=>{
   document.querySelector(".sidebar").classList.toggle("hidden");
 };
 
 const sidebarStyle = document.createElement("style");
-
 sidebarStyle.textContent = `
 .sidebar.hidden{display:none}
 .sidebar.hidden + .main{margin-left:0}
 `;
-
 document.head.appendChild(sidebarStyle);
 
 /* INITIAL LOAD */
-
 renderHome();
-
-videos.forEach(video=>{
-  loadThumbnail(video);
-});
-
 updatePlayButton();
 updateMuteButton();
-
 </script>
 
 </body>
