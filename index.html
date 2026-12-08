@@ -757,6 +757,23 @@ function renderShortsPage(){
       video.volume=1;
       activeShortVideo=video;
     });
+
+    // وقتی آخرین شورت تمام شد، فید به ابتدای لیست برمی‌گردد.
+    video.addEventListener("ended",()=>{
+      if(index===shorts.length-1 && shortsActive){
+        activeShortVideo=null;
+        shortsFeed.scrollTo({top:0,behavior:"smooth"});
+        setTimeout(()=>{
+          if(shortsActive){
+            const firstVideo=shortPlayers[0];
+            if(firstVideo){
+              firstVideo.currentTime=0;
+              if(shortSoundEnabled)playActiveShort(firstVideo);
+            }
+          }
+        },450);
+      }
+    });
   });
 
   shortItems=[...shortsFeed.querySelectorAll(".short-item")];
