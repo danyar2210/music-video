@@ -10,22 +10,15 @@
 
 <style>
 :root{
-  --bg:#101010;
-  --panel:#191919;
-  --panel2:#242424;
-  --text:#f4f4f4;
-  --muted:#aaa;
-  --border:#303030;
-  --red:#ff0033;
-  --sidebar:225px;
-  --header:64px;
+  --bg:#101010;--panel:#191919;--panel2:#242424;
+  --text:#f4f4f4;--muted:#aaa;--border:#303030;
+  --red:#ff0033;--sidebar:225px;--header:64px;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
   margin:0;background:var(--bg);color:var(--text);
-  font-family:Arial,Helvetica,sans-serif;
-  overflow-x:hidden;
+  font-family:Arial,Helvetica,sans-serif;overflow-x:hidden
 }
 button,input{font:inherit}
 button{color:inherit;cursor:pointer}
@@ -37,9 +30,9 @@ button:focus-visible,input:focus-visible{
 /* HEADER */
 .topbar{
   height:var(--header);position:fixed;top:0;left:0;right:0;
-  z-index:30;background:#101010;
-  display:flex;align-items:center;justify-content:space-between;
-  padding:0 24px;gap:22px;border-bottom:1px solid #222;
+  z-index:30;background:#101010;display:flex;align-items:center;
+  justify-content:space-between;padding:0 24px;gap:22px;
+  border-bottom:1px solid #222
 }
 .left-head{display:flex;align-items:center;gap:16px;min-width:190px}
 .icon-btn{
@@ -63,9 +56,7 @@ button:focus-visible,input:focus-visible{
   flex:1;min-width:0;background:transparent;border:0;
   outline:0;color:white;padding:0 18px
 }
-.searchbox button{
-  width:65px;border:0;background:#292929;font-size:20px
-}
+.searchbox button{width:65px;border:0;background:#292929;font-size:20px}
 .right-head{display:flex;align-items:center;gap:10px}
 .profile{
   width:36px;height:36px;background:#693dbb;border-radius:50%;
@@ -93,7 +84,7 @@ button:focus-visible,input:focus-visible{
 /* MAIN */
 .main{
   margin-left:var(--sidebar);padding:calc(var(--header) + 18px) 28px 45px;
-  min-height:100vh;transition:margin .2s;max-width:1900px;
+  min-height:100vh;transition:margin .2s;max-width:1900px
 }
 .main.full{margin-left:0}
 .chipbar{
@@ -303,10 +294,31 @@ button:focus-visible,input:focus-visible{
 }
 .short-player{
   position:relative;flex:1;min-height:0;display:flex;
-  align-items:center;justify-content:center;background:#000
+  align-items:center;justify-content:center;background:#000;
+  overflow:hidden;cursor:pointer
 }
 .short-player video{
-  width:100%;height:100%;display:block;object-fit:contain;background:#000
+  width:100%;height:100%;display:block;object-fit:contain;
+  background:#000;pointer-events:none
+}
+/* نشانگر توقف: فقط بعد از کلیک نمایش داده می‌شود */
+.short-stop-indicator{
+  position:absolute;top:50%;left:50%;
+  width:66px;height:66px;border-radius:50%;
+  transform:translate(-50%,-50%) scale(.8);
+  display:grid;place-items:center;
+  background:#111b;border:1px solid #ffffff55;
+  box-shadow:0 8px 30px #0008;
+  opacity:0;pointer-events:none;
+  transition:opacity .2s,transform .2s;
+  z-index:3
+}
+.short-stop-indicator span{
+  width:19px;height:19px;border-radius:4px;background:white;
+  box-shadow:0 0 15px #fff5
+}
+.short-player.show-stop .short-stop-indicator{
+  opacity:1;transform:translate(-50%,-50%) scale(1)
 }
 .short-info{
   display:flex;justify-content:space-between;align-items:center;
@@ -347,9 +359,7 @@ footer{
 @media(max-width:650px){
   :root{--header:58px}
   body{padding-bottom:65px}
-  .topbar{
-    height:var(--header);padding:0 10px;gap:8px
-  }
+  .topbar{height:var(--header);padding:0 10px;gap:8px}
   .left-head{min-width:0;gap:5px}
   .icon-btn{width:37px;height:37px;font-size:20px}
   .logo img{width:105px;height:37px}
@@ -361,10 +371,7 @@ footer{
   .searchbox input{padding:0 10px;font-size:12px}
   .searchbox button{width:38px;font-size:17px}
   .sidebar{display:none}
-  .main{
-    margin:0;padding:calc(var(--header) + 12px) 12px 25px;
-    width:100%
-  }
+  .main{margin:0;padding:calc(var(--header) + 12px) 12px 25px;width:100%}
   .main.full{margin:0}
   .chipbar{top:var(--header);padding:8px 0 14px}
   .chip{padding:9px 13px;font-size:12px}
@@ -398,9 +405,8 @@ footer{
   .watch-actions{margin-top:0}
   .shorts-header h1{font-size:19px}
   .shorts-feed{
-    width:100%;max-width:430px;
-    height:calc(100dvh - 165px);min-height:400px;
-    border-radius:10px
+    width:100%;max-width:430px;height:calc(100dvh - 165px);
+    min-height:400px;border-radius:10px
   }
   .short-item{min-height:400px}
   .short-player video{object-fit:contain}
@@ -408,7 +414,6 @@ footer{
   .short-info strong{font-size:12px}
   .shorts-note{font-size:11px}
   footer{margin-top:30px;padding:18px 8px;font-size:11px}
-  /* نوار ناوبری پایین گوشی */
   .mobile-nav{
     position:fixed;display:flex;bottom:0;left:0;right:0;
     height:calc(61px + env(safe-area-inset-bottom));
@@ -417,17 +422,15 @@ footer{
     z-index:40;justify-content:space-around;align-items:center
   }
   .mobile-nav button{
-    flex:1;height:48px;border:0;background:transparent;
-    color:#aaa;display:flex;flex-direction:column;
-    justify-content:center;align-items:center;gap:3px;font-size:10px
+    flex:1;height:48px;border:0;background:transparent;color:#aaa;
+    display:flex;flex-direction:column;justify-content:center;
+    align-items:center;gap:3px;font-size:10px
   }
   .mobile-nav button strong{font-size:19px;font-weight:normal}
   .mobile-nav button.active{color:white}
   .mobile-nav button.active strong{color:var(--red)}
 }
-@media(min-width:651px){
-  .mobile-nav{display:none}
-}
+@media(min-width:651px){.mobile-nav{display:none}}
 @media(max-width:370px){
   .left-head{gap:2px}
   .logo img{width:85px}
@@ -441,7 +444,6 @@ footer{
 </head>
 
 <body>
-
 <header class="topbar">
   <div class="left-head">
     <button class="icon-btn" id="menuToggle" aria-label="Toggle menu">☰</button>
@@ -477,7 +479,6 @@ footer{
 </aside>
 
 <main class="main" id="mainContent">
-
 <section id="homePage">
   <div class="chipbar">
     <button class="chip active" data-filter="all">All</button>
@@ -543,9 +544,8 @@ footer{
     <div><h1>Short Videos</h1><div class="shorts-subtitle">Short Videos · MG TUBE</div></div>
   </div>
   <div class="shorts-feed" id="shortsFeed"></div>
-  <p class="shorts-note">Scroll up or down to move between videos. Use the video controls to play, pause, or change volume.</p>
+  <p class="shorts-note">برای رفتن به ویدیوی بعدی به بالا یا پایین اسکرول کن. برای پخش و فعال شدن صدا روی ویدیو کلیک کن.</p>
 </section>
-
 <footer>MG MUSIC · Official Music Videos</footer>
 </main>
 
@@ -594,6 +594,9 @@ let shortItems=[],shortPlayers=[];
 let currentPage=1,currentVideoId=null,searchQuery="",isSeeking=false;
 let shortsObserver=null,shortsActive=false,activeShortVideo=null;
 let shortVisibility=new Map();
+
+/* بعد از اولین کلیک کاربر، صدای شورت‌ها فعال می‌ماند */
+let shortSoundEnabled=false;
 const PER_PAGE=9;
 
 function formatTime(seconds){
@@ -619,9 +622,7 @@ function showOnly(page){
   shortsPage.style.display=page==="shorts"?"block":"none";
 }
 function stopMainPlayer(){
-  player.pause();
-  player.removeAttribute("src");
-  player.load();
+  player.pause();player.removeAttribute("src");player.load();
 }
 function pauseAllShorts(except=null){
   shortPlayers.forEach(video=>{if(video!==except)video.pause()});
@@ -655,43 +656,95 @@ function renderShortsPage(){
   shorts.forEach((short,index)=>{
     const item=document.createElement("article");
     item.className="short-item";
+
     const playerBox=document.createElement("div");
     playerBox.className="short-player";
+
     const video=document.createElement("video");
-    video.controls=true;video.playsInline=true;video.preload="none";
+    video.playsInline=true;
+    video.preload="none";
     video.dataset.src=short.url;
+    video.setAttribute("webkit-playsinline","");
+
+    const stopIndicator=document.createElement("div");
+    stopIndicator.className="short-stop-indicator";
+    stopIndicator.innerHTML="<span></span>";
+
     const info=document.createElement("div");
     info.className="short-info";
+
     const details=document.createElement("div");
     const title=document.createElement("strong");
     title.textContent=short.title;
+
     const subtitle=document.createElement("span");
     subtitle.textContent="MG TUBE · Short Video";
+
     const number=document.createElement("div");
-    number.className="short-number";number.textContent=String(index+1);
+    number.className="short-number";
+    number.textContent=String(index+1);
+
     details.append(title,document.createElement("br"),subtitle);
-    playerBox.appendChild(video);info.append(details,number);
-    item.append(playerBox,info);shortsFeed.appendChild(item);
+    playerBox.append(video,stopIndicator);
+    info.append(details,number);
+    item.append(playerBox,info);
+    shortsFeed.appendChild(item);
+
+    /* کلیک اول صدا را فعال می‌کند؛ کلیک بعدی پخش/توقف می‌کند */
+    playerBox.addEventListener("click",()=>{
+      shortSoundEnabled=true;
+      loadShortVideo(video);
+
+      if(video.paused){
+        pauseAllShorts(video);
+        activeShortVideo=video;
+        video.muted=false;
+        video.volume=1;
+        video.play().catch(error=>{
+          console.warn("Short playback was blocked:",error);
+        });
+      }else{
+        video.pause();
+      }
+
+      playerBox.classList.add("show-stop");
+      clearTimeout(playerBox._stopTimer);
+      playerBox._stopTimer=setTimeout(()=>{
+        playerBox.classList.remove("show-stop");
+      },850);
+    });
+
+    video.addEventListener("play",()=>{
+      video.muted=false;
+      video.volume=1;
+      activeShortVideo=video;
+    });
   });
+
   shortItems=[...shortsFeed.querySelectorAll(".short-item")];
   shortPlayers=shortItems.map(item=>item.querySelector("video"));
 }
+
 function showShorts(startIndex=0,updateHistory=true){
   stopMainPlayer();closeMenus();showOnly("shorts");setActiveNav("shortsNav");
   deactivateShorts();
+
   const index=Math.max(0,Math.min(startIndex,shortItems.length-1));
+
   if(updateHistory){
     const url=new URL(location.href);
     url.searchParams.delete("video");
     url.searchParams.set("short",String(index+1));
     history.pushState({short:index+1},"",url);
   }
+
   requestAnimationFrame(()=>{
     const item=shortItems[index];
     if(item)shortsFeed.scrollTop=item.offsetTop-shortItems[0].offsetTop;
     activateShorts();
     setTimeout(chooseActiveShort,200);
   });
+
   window.scrollTo({top:0,behavior:"smooth"});
 }
 
@@ -975,50 +1028,84 @@ $("downloadVideoButton").addEventListener("click",()=>{
 function loadShortVideo(video){
   if(!video)return;
   if(!video.getAttribute("src")){
-    video.src=video.dataset.src;video.load();
+    video.src=video.dataset.src;
+    video.load();
   }
 }
 function playActiveShort(video){
-  if(!video||!shortsActive)return;
-  activeShortVideo=video;pauseAllShorts(video);
-  loadShortVideo(video);video.muted=true;
-  video.play().catch(()=>{});
+  if(!video||!shortsActive||!shortSoundEnabled)return;
+
+  activeShortVideo=video;
+  pauseAllShorts(video);
+  loadShortVideo(video);
+
+  /* صدا در تمام شورت‌ها روشن می‌ماند */
+  video.muted=false;
+  video.volume=1;
+
+  video.play().catch(error=>{
+    console.warn("Autoplay with sound was blocked:",error);
+  });
 }
 function chooseActiveShort(){
   if(!shortsActive)return;
   let bestItem=null,bestRatio=0;
+
   shortItems.forEach(item=>{
     const ratio=shortVisibility.get(item)||0;
     if(ratio>bestRatio){bestRatio=ratio;bestItem=item}
   });
+
   if(bestItem&&bestRatio>=0.5){
     const video=bestItem.querySelector("video");
-    if(video&&video!==activeShortVideo)playActiveShort(video);
-  }else{pauseAllShorts();activeShortVideo=null}
+    if(video&&video!==activeShortVideo){
+      if(shortSoundEnabled)playActiveShort(video);
+      else{
+        pauseAllShorts();
+        activeShortVideo=null;
+      }
+    }
+  }else{
+    pauseAllShorts();
+    activeShortVideo=null;
+  }
 }
 function activateShorts(){
   if(shortsActive)return;
-  shortsActive=true;shortVisibility.clear();
+  shortsActive=true;
+  shortVisibility.clear();
+
   if("IntersectionObserver" in window){
     shortsObserver=new IntersectionObserver(entries=>{
-      entries.forEach(entry=>shortVisibility.set(entry.target,entry.isIntersecting?entry.intersectionRatio:0));
+      entries.forEach(entry=>{
+        shortVisibility.set(entry.target,entry.isIntersecting?entry.intersectionRatio:0);
+      });
       chooseActiveShort();
     },{root:shortsFeed,threshold:[0,.25,.5,.65,.8,1]});
+
     shortItems.forEach(item=>shortsObserver.observe(item));
   }else{
     const update=()=>{
       if(!shortsActive)return;
       const middle=shortsFeed.getBoundingClientRect().top+shortsFeed.clientHeight/2;
       let best=null,distance=Infinity;
+
       shortItems.forEach(item=>{
         const rect=item.getBoundingClientRect();
         const d=Math.abs((rect.top+rect.bottom)/2-middle);
         if(d<distance){distance=d;best=item}
       });
-      if(best)playActiveShort(best.querySelector("video"));
+
+      if(best){
+        const video=best.querySelector("video");
+        if(shortSoundEnabled)playActiveShort(video);
+        else{pauseAllShorts();activeShortVideo=null}
+      }
     };
+
     shortsFeed.addEventListener("scroll",update);
-    shortsFeed._fallbackUpdate=update;update();
+    shortsFeed._fallbackUpdate=update;
+    update();
   }
 }
 
