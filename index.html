@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -519,6 +518,12 @@ function createPlaceholder(){
   `;
   return placeholder;
 }
+
+/* Return the thumbnail timestamp for each video */
+function getThumbnailTime(video){
+  return video.id===6 ? 60 : 1;
+}
+
 function createThumbnail(video){
   const wrapper=document.createElement("div");
   wrapper.className="thumb";
@@ -536,7 +541,10 @@ function createThumbnail(video){
     if(frameRequested)return;
     frameRequested=true;
     if(Number.isFinite(preview.duration)&&preview.duration>0){
-      try{preview.currentTime=Math.min(1,preview.duration/2)}catch(error){}
+      const thumbnailTime=getThumbnailTime(video);
+      try{
+        preview.currentTime=Math.min(thumbnailTime,Math.max(0,preview.duration-0.1));
+      }catch(error){}
     }
   });
   function showFrame(){
@@ -651,7 +659,10 @@ function createRelatedThumbnail(video){
     if(frameRequested)return;
     frameRequested=true;
     if(Number.isFinite(preview.duration)&&preview.duration>0){
-      try{preview.currentTime=Math.min(1,preview.duration/2)}catch(error){}
+      const thumbnailTime=getThumbnailTime(video);
+      try{
+        preview.currentTime=Math.min(thumbnailTime,Math.max(0,preview.duration-0.1));
+      }catch(error){}
     }
   });
   function showFrame(){
