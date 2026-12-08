@@ -130,11 +130,10 @@ button{color:inherit;cursor:pointer}
 
 /* DOWNLOAD MENU */
 .watch-menu{display:none;position:absolute;top:49px;right:0;width:220px;padding:7px;background:#282828;border:1px solid #3b3b3b;border-radius:12px;box-shadow:0 8px 28px #0009;z-index:15}
-.watch-menu.open{display:block}
 
 /* SHARE MENU */
 .share-menu{display:none;position:absolute;top:49px;right:52px;width:220px;padding:7px;background:#282828;border:1px solid #3b3b3b;border-radius:12px;box-shadow:0 8px 28px #0009;z-index:16}
-.share-menu.open{display:block}
+.watch-menu.open,.share-menu.open{display:block}
 .watch-menu button,.share-menu button{display:flex;align-items:center;gap:14px;width:100%;min-height:46px;padding:0 13px;border:0;border-radius:8px;background:transparent;color:#f1f1f1;text-align:left;font-size:14px}
 .watch-menu button:hover,.share-menu button:hover{background:#414141}
 .watch-menu button:disabled{opacity:.5;cursor:wait}
@@ -154,7 +153,7 @@ button{color:inherit;cursor:pointer}
 .related-info span{display:block;color:#aaa;font-size:11px;margin-top:6px}
 .empty{display:none;text-align:center;padding:65px;color:#aaa}
 
-/* YOUTUBE SHORTS */
+/* SHORT VIDEOS */
 #shortsPage{display:none;min-height:70vh}
 .shorts-header{
   display:flex;align-items:center;justify-content:space-between;
@@ -166,6 +165,7 @@ button{color:inherit;cursor:pointer}
   width:100%;
   max-width:520px;
   height:calc(100vh - 190px);
+  height:calc(100dvh - 190px);
   min-height:480px;
   margin:0 auto;
   overflow-y:auto;
@@ -196,11 +196,12 @@ button{color:inherit;cursor:pointer}
   justify-content:center;
   background:#000;
 }
-.short-player iframe{
+.short-player video{
   width:100%;
   height:100%;
-  border:0;
   display:block;
+  object-fit:contain;
+  background:#000;
 }
 .short-info{
   display:flex;
@@ -226,6 +227,7 @@ button{color:inherit;cursor:pointer}
   color:#aaa;
   font-size:12px;
   line-height:1.8;
+  text-align:center;
 }
 .shorts-error{
   display:none;
@@ -267,12 +269,12 @@ footer{border-top:1px solid #292929;color:#777;text-align:center;padding:25px;ma
   .control-btn.seek-btn{min-width:48px;font-size:12px}
   .video-time{font-size:10px}
   .shorts-feed{
-    height:calc(100dvh - 170px);
+    height:calc(100vh - 150px);
+    height:calc(100dvh - 150px);
     min-height:430px;
     max-width:100%;
   }
   .short-item{min-height:430px}
-  .short-player iframe{width:100%;height:100%}
 }
 </style>
 </head>
@@ -381,82 +383,94 @@ footer{border-top:1px solid #292929;color:#777;text-align:center;padding:25px;ma
   </div>
 </section>
 
-<!-- YOUTUBE SHORTS PAGE -->
+<!-- SHORT VIDEOS PAGE -->
 <section id="shortsPage">
   <div class="shorts-header">
     <div>
       <h1>Short Videos</h1>
-      <div class="shorts-subtitle">YouTube Shorts · MG TUBE</div>
+      <div class="shorts-subtitle">Short Videos · MG TUBE</div>
     </div>
   </div>
 
   <div class="shorts-feed" id="shortsFeed">
 
-    <article class="short-item" data-video-id="P9ONMCid9ww">
+    <article class="short-item">
       <div class="short-player">
-        <iframe
-          title="YouTube Short 1"
-          data-src="https://www.youtube.com/embed/P9ONMCid9ww?enablejsapi=1&playsinline=1&rel=0"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          referrerpolicy="strict-origin-when-cross-origin"
-          allowfullscreen>
-        </iframe>
+        <video
+          data-src="https://sas.amin.parminstorage.ir/mybuket/%D8%AF%D9%88%D8%A8%D9%84%D9%87%20%D8%AA%D8%B1%DB%8C%D8%A7%DA%A9%DB%8C%20%D8%A7%D9%86%DB%8C%D9%85%DB%8C%D8%B4%D9%86%20%D9%85%D8%A7%D8%AF%DA%AF%D8%A7%D8%B3%DA%A9%D8%A7%D8%B1%20%28%D9%BE%D8%A7%D8%B1%D8%AA%20%DB%B1%29_720p.mp4"
+          controls playsinline preload="none"
+          controlsList="nodownload"
+          aria-label="Short video 1">
+        </video>
       </div>
       <div class="short-info">
         <div>
-          <strong>YouTube Short 1</strong><br>
-          <span>MG TUBE · YouTube</span>
+          <strong>دوبله تریاکی انیمیشن ماداگاسکار (پارت ۱)</strong><br>
+          <span>MG TUBE · Short Video</span>
         </div>
         <div class="short-number">1</div>
       </div>
     </article>
 
-    <article class="short-item" data-video-id="DD-PGXDdNFw">
+    <article class="short-item">
       <div class="short-player">
-        <iframe
-          title="YouTube Short 2"
-          data-src="https://www.youtube.com/embed/DD-PGXDdNFw?enablejsapi=1&playsinline=1&rel=0"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          referrerpolicy="strict-origin-when-cross-origin"
-          allowfullscreen>
-        </iframe>
+        <video
+          data-src="https://sas.amin.parminstorage.ir/mybuket/%D8%AF%D9%88%D8%A8%D9%84%D9%87%20%D8%AA%D8%B1%DB%8C%D8%A7%DA%A9%DB%8C%20%D8%A7%D9%86%DB%8C%D9%85%DB%8C%D8%B4%D9%86%20%D9%85%D8%A7%D8%B4%DB%8C%D9%86%D9%87%D8%A7%20%28%D9%BE%D8%A7%D8%B1%D8%AA%DB%B2%29_720p.mp4"
+          controls playsinline preload="none"
+          controlsList="nodownload"
+          aria-label="Short video 2">
+        </video>
       </div>
       <div class="short-info">
         <div>
-          <strong>YouTube Short 2</strong><br>
-          <span>MG TUBE · YouTube</span>
+          <strong>دوبله تریاکی انیمیشن ماشین‌ها (پارت ۲)</strong><br>
+          <span>MG TUBE · Short Video</span>
         </div>
         <div class="short-number">2</div>
       </div>
     </article>
 
-    <article class="short-item" data-video-id="bbrjf7DQY3k">
+    <article class="short-item">
       <div class="short-player">
-        <iframe
-          title="YouTube Short 3"
-          data-src="https://www.youtube.com/embed/bbrjf7DQY3k?enablejsapi=1&playsinline=1&rel=0"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          referrerpolicy="strict-origin-when-cross-origin"
-          allowfullscreen>
-        </iframe>
+        <video
+          data-src="https://sas.amin.parminstorage.ir/mybuket/%D8%AF%D9%88%D8%A8%D9%84%D9%87%20%D8%AA%D8%B1%DB%8C%D8%A7%DA%A9%DB%8C%20%D9%85%D8%A7%D8%AF%DA%AF%D8%A7%D8%B3%DA%A9%D8%A7%D8%B1%20%28%D9%BE%D8%A7%D8%B1%D8%AA%20%DB%B2%29_720p.mp4"
+          controls playsinline preload="none"
+          controlsList="nodownload"
+          aria-label="Short video 3">
+        </video>
       </div>
       <div class="short-info">
         <div>
-          <strong>YouTube Short 3</strong><br>
-          <span>MG TUBE · YouTube</span>
+          <strong>دوبله تریاکی ماداگاسکار (پارت ۲)</strong><br>
+          <span>MG TUBE · Short Video</span>
         </div>
         <div class="short-number">3</div>
+      </div>
+    </article>
+
+    <article class="short-item">
+      <div class="short-player">
+        <video
+          data-src="https://sas.amin.parminstorage.ir/mybuket/%D9%85%DB%8C%D9%86%DB%8C%D9%88%D9%86%20%D9%87%D8%A7%20%D9%88%D9%84%DB%8C%20%D8%AF%D9%88%D8%A8%D9%84%D9%87%20%D8%AA%D8%B1%DB%8C%D8%A7%DA%A9%DB%8C_720p.mp4"
+          controls playsinline preload="none"
+          controlsList="nodownload"
+          aria-label="Short video 4">
+        </video>
+      </div>
+      <div class="short-info">
+        <div>
+          <strong>مینیون‌ها ولی دوبله تریاکی</strong><br>
+          <span>MG TUBE · Short Video</span>
+        </div>
+        <div class="short-number">4</div>
       </div>
     </article>
 
   </div>
 
   <p class="shorts-note">
-    Scroll up or down to move between Shorts. Videos play inside the official YouTube player.
+    Scroll up or down to move between videos. Use the video controls to play, pause, or change volume.
   </p>
-  <div class="shorts-error" id="shortsError">
-    Some videos may not be available for embedded playback because of YouTube or uploader restrictions.
-  </div>
 </section>
 
 <footer>MG MUSIC · Official Music Videos</footer>
@@ -504,43 +518,52 @@ const copyVideoLink = document.getElementById("copyVideoLink");
 const shareVideoButton = document.getElementById("shareVideoButton");
 const shareStatus = document.getElementById("shareStatus");
 
-/* YOUTUBE SHORTS MANAGEMENT */
+/* SHORT VIDEOS MANAGEMENT */
 const shortsFeed = document.getElementById("shortsFeed");
 const shortItems = Array.from(document.querySelectorAll(".short-item"));
+const shortPlayers = shortItems.map(item=>item.querySelector("video"));
 let shortsObserver = null;
 let shortsActive = false;
+
+function pauseAllShorts(){
+  shortPlayers.forEach(video=>{
+    if(video)video.pause();
+  });
+}
+
+function loadShortVideo(video){
+  if(!video)return;
+  if(!video.src){
+    const source=video.dataset.src;
+    if(source){
+      video.src=source;
+      video.load();
+    }
+  }
+}
 
 function activateShorts(){
   if(shortsActive)return;
   shortsActive=true;
-
-  shortItems.forEach((item,index)=>{
-    const iframe=item.querySelector("iframe");
-    if(!iframe.src){
-      iframe.src=iframe.dataset.src;
-    }
-  });
 
   if("IntersectionObserver" in window){
     shortsObserver=new IntersectionObserver(entries=>{
       entries.forEach(entry=>{
         if(!entry.isIntersecting)return;
 
-        const item=entry.target;
-        const iframe=item.querySelector("iframe");
-        const videoId=item.dataset.videoId;
+        const activeVideo=entry.target.querySelector("video");
+        if(!activeVideo)return;
 
-        if(!iframe.src)iframe.src=iframe.dataset.src;
+        // Stop all other short videos.
+        pauseAllShorts();
 
-        // Keep the currently visible short loaded.
-        // Unload non-visible players to stop their playback.
-        shortItems.forEach(other=>{
-          if(other===item)return;
-          const otherFrame=other.querySelector("iframe");
-          if(otherFrame.src){
-            otherFrame.src="";
-          }
-        });
+        // Load the active video only when it enters view.
+        loadShortVideo(activeVideo);
+
+        // Autoplay is muted because browsers generally block
+        // automatic playback with sound.
+        activeVideo.muted=true;
+        activeVideo.play().catch(()=>{});
       });
     },{
       root:shortsFeed,
@@ -548,6 +571,13 @@ function activateShorts(){
     });
 
     shortItems.forEach(item=>shortsObserver.observe(item));
+  }else{
+    const firstVideo=shortPlayers[0];
+    loadShortVideo(firstVideo);
+    if(firstVideo){
+      firstVideo.muted=true;
+      firstVideo.play().catch(()=>{});
+    }
   }
 }
 
@@ -559,10 +589,7 @@ function deactivateShorts(){
     shortsObserver=null;
   }
 
-  shortItems.forEach(item=>{
-    const iframe=item.querySelector("iframe");
-    iframe.src="";
-  });
+  pauseAllShorts();
 }
 
 /* MENU FUNCTIONS */
@@ -1000,6 +1027,8 @@ function showShorts(){
   document.querySelectorAll(".nav-link").forEach(item=>item.classList.remove("active"));
   document.getElementById("shortsNav").classList.add("active");
 
+  // Reset the feed to the first short when opening the section.
+  shortsFeed.scrollTop=0;
   activateShorts();
   window.scrollTo({top:0,behavior:"smooth"});
 }
