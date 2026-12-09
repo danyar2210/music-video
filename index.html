@@ -105,6 +105,39 @@ button:focus-visible,input:focus-visible{
 #googleSearchStatus{color:var(--muted)!important;direction:rtl;text-align:right;line-height:1.9}
 @media(max-width:650px){.google-search-frame{padding:8px;border-radius:10px}#googleSearchElement .gsc-table-result{table-layout:auto!important}}
 
+
+/* Keep Google CSE results inline; suppress its page-dimming modal backdrop. */
+body > .gsc-modal-background,
+body > .gsc-modal-background-active,
+.gsc-modal-background,
+.gsc-modal-background-active,
+.gsc-results-overlay,
+.gsc-results-overlay-background{
+  display:none !important;
+  visibility:hidden !important;
+  opacity:0 !important;
+  pointer-events:none !important;
+}
+#googleSearchElement .gsc-results-wrapper-overlay{
+  position:static !important;
+  inset:auto !important;
+  display:block !important;
+  visibility:visible !important;
+  opacity:1 !important;
+  width:100% !important;
+  height:auto !important;
+  max-height:none !important;
+  overflow:visible !important;
+  transform:none !important;
+  box-shadow:none !important;
+}
+#googleSearchElement .gsc-control-cse,
+#googleSearchElement .gsc-control-wrapper-cse,
+#googleSearchElement .gsc-resultsRoot{
+  opacity:1 !important;
+  filter:none !important;
+}
+
 /* MAIN */
 .main{
   margin-left:var(--sidebar);padding:calc(var(--header) + 18px) 28px 45px;
