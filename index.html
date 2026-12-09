@@ -1405,53 +1405,109 @@ body:after{
 
 
 
-/* Search-only fix: dark Google suggestions and a visible GO label.
-   All existing layout, colors, sections, and scripts remain unchanged. */
-#googleSearchElement .gssb_c,
-#googleSearchElement .gssb_e,
-#googleSearchElement .gssb_l,
-#googleSearchElement .gssb_m,
-#googleSearchElement .gssb_a,
-#googleSearchElement .gssb_b {
-  background:#191719!important;
-  color:#f4eef1!important;
-  border-color:#49313a!important;
-  box-shadow:0 12px 30px rgba(0,0,0,.55)!important;
+/* === TARGETED FIX: Google CSE autocomplete + visible GO label === */
+/* Google injects autocomplete markup after the page loads, so use broad,
+   high-specificity selectors that also cover its dynamically-created panel. */
+#googleSearchElement .gsc-completion-container,
+.gsc-completion-container,
+.gsc-completion-container table,
+.gsc-completion-container tbody,
+.gsc-completion-container tr,
+.gsc-completion-container td,
+.gsc-completion-container .gsc-completion,
+.gsc-completion-container .gsc-completion-selected,
+.gsc-completion-container .gsc-completion-container {
+  background:#171417!important;
+  background-color:#171417!important;
+  color:#f5eef1!important;
+  border-color:#56303b!important;
+  box-shadow:0 12px 30px rgba(0,0,0,.65)!important;
 }
-#googleSearchElement .gssb_c {
-  border:1px solid #633044!important;
-  border-radius:0 0 14px 14px!important;
+#googleSearchElement .gsc-completion-container,
+.gsc-completion-container {
+  border:1px solid #713247!important;
+  border-radius:0 0 16px 16px!important;
   overflow:hidden!important;
+  z-index:999999!important;
 }
-#googleSearchElement .gssb_a:hover,
-#googleSearchElement .gssb_a.gssb_i {
-  background:#352129!important;
+.gsc-completion-container * {
+  color:#f5eef1!important;
+  background-color:transparent!important;
+  text-shadow:none!important;
+}
+.gsc-completion-container .gsc-completion:hover,
+.gsc-completion-container .gsc-completion-selected {
+  background:#3a1824!important;
   color:#fff!important;
 }
-#googleSearchElement .gssb_a,
-#googleSearchElement .gssb_b,
-#googleSearchElement .gssb_l {
-  color:#f4eef1!important;
+.gsc-completion-container .gsc-completion:hover *,
+.gsc-completion-container .gsc-completion-selected * {
+  color:#fff!important;
 }
+/* Replace Google's magnifying-glass graphic with a real visible GO label.
+   The original button remains intact and continues to submit the search. */
 #googleSearchElement .gsc-search-button-v2 {
   position:relative!important;
-  color:transparent!important;
+  color:#fff!important;
   font-size:0!important;
+  min-width:66px!important;
 }
 #googleSearchElement .gsc-search-button-v2 svg {
   display:none!important;
 }
 #googleSearchElement .gsc-search-button-v2:after {
-  content:"GO";
-  display:block;
+  content:"GO"!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:100%!important;
+  height:100%!important;
   color:#fff!important;
   font-family:Arial,sans-serif!important;
-  font-size:16px!important;
-  font-weight:800!important;
-  letter-spacing:.5px;
+  font-size:17px!important;
+  font-weight:900!important;
+  letter-spacing:.5px!important;
 }
 @media(max-width:650px){
-  #googleSearchElement .gsc-search-button-v2:after {font-size:13px!important}
+  #googleSearchElement .gsc-search-button-v2{min-width:48px!important;width:48px!important}
+  #googleSearchElement .gsc-search-button-v2:after{font-size:14px!important}
+}
+
+
+
+/* === FIX: preserve Google's native image-result and preview layout === */
+/* Keep the premium card treatment for web results, but do not force image
+   results into full-width block cards: Google's image preview relies on its
+   own internal sizing and positioning. */
+#googleSearchElement .gsc-results .gsc-imageResult {
+  display:inline-block!important;
+  width:auto!important;
+  max-width:100%!important;
+  min-width:0!important;
+  box-sizing:border-box!important;
+  vertical-align:top!important;
+  margin:0 8px 14px 0!important;
+  padding:10px!important;
+  border:1px solid #302b2f!important;
+  border-radius:14px!important;
+  background:#191719!important;
+  box-shadow:0 6px 18px rgba(0,0,0,.28)!important;
+  transform:none!important;
+}
+#googleSearchElement .gsc-results .gsc-imageResult:hover {
+  border-color:#823047!important;
+  background:#21191d!important;
+  transform:none!important;
+}
+#googleSearchElement .gsc-imageResult .gs-image-box,
+#googleSearchElement .gsc-imageResult .gs-image-box img,
+#googleSearchElement .gsc-imageResult .gs-image {
+  max-width:100%!important;
+  box-sizing:border-box!important;
+}
+#googleSearchElement .gsc-imageResult .gs-title,
+#googleSearchElement .gsc-imageResult .gs-snippet {
+  color:#eee!important;
 }
 
 </style>
