@@ -2424,7 +2424,7 @@ document.addEventListener("click",event=>{
 });
 
 /* DEEPSEEK CHAT — calls a secure server-side proxy, never the API key directly */
-const DEEPSEEK_PROXY_URL="https://YOUR-CLOUDFLARE-WORKER.workers.dev/chat"; // Replace with your deployed Worker URL
+const DEEPSEEK_PROXY_URL="https://mg-tube-ai.danyarashine33-74e.workers.dev/chat"; // Replace with your deployed Worker URL
 const AI_HISTORY_KEY="mgtube_ai_history_v1";
 let aiHistory=[];
 try{aiHistory=JSON.parse(localStorage.getItem(AI_HISTORY_KEY)||"[]");if(!Array.isArray(aiHistory))aiHistory=[];}catch(error){aiHistory=[];}
