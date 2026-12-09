@@ -90,7 +90,25 @@ button:focus-visible,input:focus-visible{
 #googleSearchElement .gsc-control-wrapper-cse,#googleSearchElement .gsc-resultsRoot,#googleSearchElement .gsc-results{width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important}
 #googleSearchElement table.gsc-search-box,#googleSearchElement table.gsc-branding,#googleSearchElement table.gsc-table-result{width:100%!important;max-width:100%!important;box-sizing:border-box!important}
 #googleSearchElement .gsc-input-box{height:42px!important;border-radius:8px!important;background:#242424!important;border-color:#444!important}
-#googleSearchElement input.gsc-input{direction:ltr!important;text-align:left!important;max-width:100%!important;color:#fff!important}
+#googleSearchElement input.gsc-input{
+  direction:ltr!important;text-align:left!important;max-width:100%!important;
+  color:#f4f4f4!important;background:#242424!important;
+  -webkit-text-fill-color:#f4f4f4!important;caret-color:var(--red)!important;
+  box-shadow:none!important
+}
+#googleSearchElement .gsc-input-box,
+#googleSearchElement td.gsc-input,
+#googleSearchElement .gsib_a,
+#googleSearchElement .gsib_b,
+#googleSearchElement table.gstl_50,
+#googleSearchElement table.gsc-input{
+  background:#242424!important;
+  border-color:#444!important;
+  box-shadow:none!important
+}
+#googleSearchElement input.gsc-input::placeholder{
+  color:#999!important;opacity:1!important
+}
 #googleSearchElement .gsc-search-button-v2{height:42px!important;min-width:48px!important;border-radius:8px!important;background:var(--red)!important;border-color:var(--red)!important}
 #googleSearchElement .gsc-webResult.gsc-result,#googleSearchElement .gsc-results .gsc-imageResult{background:#191919!important;border-color:#303030!important}
 #googleSearchElement .gs-title a{color:#ff4568!important}
