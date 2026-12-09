@@ -1403,6 +1403,57 @@ body:after{
   }
 }
 
+
+
+/* Search-only fix: dark Google suggestions and a visible GO label.
+   All existing layout, colors, sections, and scripts remain unchanged. */
+#googleSearchElement .gssb_c,
+#googleSearchElement .gssb_e,
+#googleSearchElement .gssb_l,
+#googleSearchElement .gssb_m,
+#googleSearchElement .gssb_a,
+#googleSearchElement .gssb_b {
+  background:#191719!important;
+  color:#f4eef1!important;
+  border-color:#49313a!important;
+  box-shadow:0 12px 30px rgba(0,0,0,.55)!important;
+}
+#googleSearchElement .gssb_c {
+  border:1px solid #633044!important;
+  border-radius:0 0 14px 14px!important;
+  overflow:hidden!important;
+}
+#googleSearchElement .gssb_a:hover,
+#googleSearchElement .gssb_a.gssb_i {
+  background:#352129!important;
+  color:#fff!important;
+}
+#googleSearchElement .gssb_a,
+#googleSearchElement .gssb_b,
+#googleSearchElement .gssb_l {
+  color:#f4eef1!important;
+}
+#googleSearchElement .gsc-search-button-v2 {
+  position:relative!important;
+  color:transparent!important;
+  font-size:0!important;
+}
+#googleSearchElement .gsc-search-button-v2 svg {
+  display:none!important;
+}
+#googleSearchElement .gsc-search-button-v2:after {
+  content:"GO";
+  display:block;
+  color:#fff!important;
+  font-family:Arial,sans-serif!important;
+  font-size:16px!important;
+  font-weight:800!important;
+  letter-spacing:.5px;
+}
+@media(max-width:650px){
+  #googleSearchElement .gsc-search-button-v2:after {font-size:13px!important}
+}
+
 </style>
 </head>
 
