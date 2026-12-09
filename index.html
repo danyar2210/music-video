@@ -86,7 +86,7 @@ button:focus-visible,input:focus-visible{
 .google-search-page h1{font-size:22px;margin:8px 0 22px}
 .google-search-frame{width:100%;max-width:100%;min-width:0;box-sizing:border-box;background:#fff;color:#202124;border:1px solid #303030;border-radius:14px;padding:clamp(10px,2vw,18px);min-height:150px;overflow:hidden}
 #googleSearchElement{display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box;direction:ltr;text-align:left;overflow:hidden}
-#googleSearchElement .gcse-search,#googleSearchElement .gsc-control-cse,#googleSearchElement .gsc-control-wrapper-cse,#googleSearchElement .gsc-results-wrapper-overlay,#googleSearchElement .gsc-resultsRoot,#googleSearchElement .gsc-results{display:block;width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important}
+#googleSearchElement .gcse-search,#googleSearchElement .gsc-control-cse,#googleSearchElement .gsc-control-wrapper-cse,#googleSearchElement .gsc-resultsRoot,#googleSearchElement .gsc-results{display:block;width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important}
 #googleSearchElement .gsc-control-cse{background:#fff!important;border:0!important;padding:0!important}
 #googleSearchElement table.gsc-search-box,#googleSearchElement table.gsc-branding,#googleSearchElement table.gsc-table-result{width:100%!important;max-width:100%!important;box-sizing:border-box!important}
 #googleSearchElement .gsc-input-box{height:42px!important;border-radius:8px!important}
@@ -724,11 +724,10 @@ function loadMgGoogleSearch(){
   if(host.dataset.loading==="1") return;
   host.dataset.loading="1";
 
-  window.__gcse={
-    parsetags:"explicit",
-    initializationCallback:function(){
-      renderMgGoogleSearch();
-    }
+  window.__gcse=window.__gcse||{};
+  window.__gcse.parsetags="explicit";
+  window.__gcse.callback=function(){
+    renderMgGoogleSearch();
   };
 
   const script=document.createElement("script");
@@ -745,7 +744,7 @@ function loadMgGoogleSearch(){
     if(host.dataset.rendered!=="1" && window.google && window.google.search && window.google.search.cse && window.google.search.cse.element){
       renderMgGoogleSearch();
     }else if(host.dataset.rendered!=="1" && status){
-      status.textContent="گوگل پاسخ ساخت کادر جستجو را نداد. شناسه موتور جستجو یا تنظیمات آن را در پنل Google بررسی کن.";
+      status.textContent="بارگذاری جستجوی گوگل طول کشید. صفحه را تازه‌سازی کن و مطمئن شو دسترسی به cse.google.com برقرار است.";
     }
   },8000);
 }
