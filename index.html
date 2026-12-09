@@ -1666,10 +1666,10 @@ body:after{
   <div class="ai-hero">
     <div class="ai-mark">✦</div>
     <div><span class="ai-eyebrow">MG TUBE AI</span><h1>هوش مصنوعی</h1>
-      <p>هر سؤالی داری بپرس؛ با قدرت DeepSeek گفتگو کن.</p></div>
+      <p>هر سؤالی داری بپرس؛ با قدرت Groq گفتگو کن.</p></div>
   </div>
   <div class="ai-chat-shell">
-    <div class="ai-chat-top"><div><strong>دستیار هوشمند MG</strong><small>پاسخ‌گویی با DeepSeek</small></div>
+    <div class="ai-chat-top"><div><strong>دستیار هوشمند MG</strong><small>پاسخ‌گویی با Groq</small></div>
       <button type="button" id="aiNewChat" class="ai-new-chat">＋ گفت‌وگوی جدید</button></div>
     <div id="aiMessages" class="ai-messages" aria-live="polite">
       <div class="ai-welcome"><span>✦</span><h2>سلام! چطور می‌تونم کمکت کنم؟</h2><p>سؤالت رو بنویس تا با هم بررسی کنیم.</p></div>
@@ -2423,8 +2423,8 @@ document.addEventListener("click",event=>{
   }
 });
 
-/* DEEPSEEK CHAT — calls a secure server-side proxy, never the API key directly */
-const DEEPSEEK_PROXY_URL="https://mg-tube-ai.danyarashine33-74e.workers.dev/chat"; // Replace with your deployed Worker URL
+/* GROQ CHAT — calls a secure server-side proxy, never the API key directly */
+const GROQ_PROXY_URL="https://throbbing-hat-cd5b.hsuifu390erifsafd.workers.dev/chat";
 const AI_HISTORY_KEY="mgtube_ai_history_v1";
 let aiHistory=[];
 try{aiHistory=JSON.parse(localStorage.getItem(AI_HISTORY_KEY)||"[]");if(!Array.isArray(aiHistory))aiHistory=[];}catch(error){aiHistory=[];}
@@ -2443,13 +2443,13 @@ $("aiNewChat").addEventListener("click",()=>{aiHistory=[];saveAIHistory();render
 $("aiForm").addEventListener("submit",async event=>{
   event.preventDefault();const input=$("aiInput"),send=$("aiSend"),question=input.value.trim();
   if(!question||send.disabled)return;
-  if(DEEPSEEK_PROXY_URL.includes("YOUR-CLOUDFLARE-WORKER")){
+  if(GROQ_PROXY_URL.includes("YOUR-CLOUDFLARE-WORKER")){
     addAIMessage("assistant","برای فعال شدن پاسخ‌گویی، ابتدا Worker کلادفلر را راه‌اندازی و آدرس آن را در کد سایت وارد کن.","error");return;
   }
   aiHistory.push({role:"user",content:question});addAIMessage("user",question);input.value="";send.disabled=true;
   const typing=document.createElement("div");typing.className="ai-typing";typing.textContent="در حال فکر کردن...";$("aiMessages").appendChild(typing);$("aiMessages").scrollTop=$("aiMessages").scrollHeight;
   try{
-    const response=await fetch(DEEPSEEK_PROXY_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:aiHistory.slice(-20)})});
+    const response=await fetch(GROQ_PROXY_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:aiHistory.slice(-20)})});
     const data=await response.json().catch(()=>({}));
     if(!response.ok)throw new Error(data.error||"ارتباط با سرویس هوش مصنوعی ناموفق بود.");
     const answer=data.reply||data.choices?.[0]?.message?.content;
