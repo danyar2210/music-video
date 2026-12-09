@@ -585,7 +585,7 @@ footer{
 <section class="google-search-page" id="googleSearchPage">
   <h1>موتور جستجو</h1>
   <div class="google-search-frame">
-    <div id="googleSearchElement" class="gcse-search" dir="ltr"></div>
+    <div id="googleSearchElement" dir="ltr"></div>
     <p id="googleSearchStatus" aria-live="polite">برای راه‌اندازی جستجو کمی صبر کنید...</p>
   </div>
 </section>
@@ -711,30 +711,60 @@ function showVideos(){showHome();setActiveNav("videosNav")}
 function loadMgGoogleSearch(){
   const host=$("googleSearchElement");
   const status=$("googleSearchStatus");
-  if(!host || host.dataset.started==="1") return;
-  host.dataset.started="1";
-  if(status) status.textContent="در حال اتصال به موتور جستجوی گوگل...";
-  // Inject Google only after the search page is visible and has a measurable width.
-  window.__gcse={parsetags:"onload"};
+  if(!host) return;
+  if(host.dataset.rendered==="1") return;
+  if(status){status.style.display="block";status.textContent="در حال اتصال به موتور جستجوی گوگل...";}
+
+  // Use Google's explicit rendering API so the search element is created
+  // only after this page is visible, rather than relying on automatic parsing.
+  if(window.google && window.google.search && window.google.search.cse && window.google.search.cse.element){
+    renderMgGoogleSearch();
+    return;
+  }
+  if(host.dataset.loading==="1") return;
+  host.dataset.loading="1";
+
+  window.__gcse={
+    parsetags:"explicit",
+    initializationCallback:function(){
+      renderMgGoogleSearch();
+    }
+  };
+
   const script=document.createElement("script");
   script.async=true;
   script.src="https://cse.google.com/cse.js?cx=e28bd1296a98a4d47";
-  script.onload=()=>setTimeout(()=>{
-    const rendered=host.querySelector(".gsc-control-cse, .gsc-control-wrapper-cse");
-    if(status){
-      if(rendered) status.style.display="none";
-      else status.textContent="اسکریپت گوگل دریافت شد اما کادر جستجو ساخته نشد. شناسه موتور جستجو و تنظیمات سایت‌های مجاز را در پنل Google بررسی کن.";
-    }
-  },1200);
   script.onerror=()=>{
-    if(status) status.textContent="اتصال به گوگل برقرار نشد. سایت را روی GitHub Pages یا هاست اجرا کن و دسترسی به cse.google.com را بررسی کن.";
-    host.dataset.started="0";
+    host.dataset.loading="0";
+    if(status) status.textContent="بارگذاری سرویس گوگل ناموفق بود. اتصال اینترنت و دسترسی به cse.google.com را بررسی کن.";
   };
   document.head.appendChild(script);
+
+  // Fallback in case Google's initialization callback was not invoked.
   setTimeout(()=>{
-    if(status && status.style.display!=="none" && status.textContent.includes("در حال اتصال"))
-      status.textContent="هنوز پاسخی از گوگل نرسیده است. اینترنت، افزونه‌های مسدودکننده و تنظیمات موتور جستجو را بررسی کن.";
-  },10000);
+    if(host.dataset.rendered!=="1" && window.google && window.google.search && window.google.search.cse && window.google.search.cse.element){
+      renderMgGoogleSearch();
+    }else if(host.dataset.rendered!=="1" && status){
+      status.textContent="گوگل پاسخ ساخت کادر جستجو را نداد. شناسه موتور جستجو یا تنظیمات آن را در پنل Google بررسی کن.";
+    }
+  },8000);
+}
+
+function renderMgGoogleSearch(){
+  const host=$("googleSearchElement");
+  const status=$("googleSearchStatus");
+  if(!host || host.dataset.rendered==="1") return;
+  const api=window.google && window.google.search && window.google.search.cse && window.google.search.cse.element;
+  if(!api || typeof api.render!=="function") return;
+  try{
+    api.render({div:"googleSearchElement",tag:"search"});
+    host.dataset.rendered="1";
+    host.dataset.loading="0";
+    if(status) status.style.display="none";
+  }catch(error){
+    host.dataset.loading="0";
+    if(status) status.textContent="ساخت کادر جستجو با خطا روبه‌رو شد. تنظیمات موتور جستجو در پنل Google را بررسی کن.";
+  }
 }
 function showGoogleSearch(updateHistory=true){
   deactivateShorts();stopMainPlayer();currentVideoId=null;closeMenus();
