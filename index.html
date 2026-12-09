@@ -1866,13 +1866,40 @@ function closeMgSiteViewer(){
   if(viewer) viewer.style.display="none";
   const results=$("googleSearchElement"); if(results) results.style.display="block";
 }
+const MG_TUBE_INLINE_SITES = [
+  "youtube.com",
+  "youtu.be",
+  "youtube-nocookie.com",
+  "aparat.com",
+  "instagram.com",
+  "gemini.google.com",
+  "pornhub.com",
+  "xnxx.com",
+  "xhamster.com"
+];
+
+function isMgTubeInlineSite(url){
+  let parsed;
+  try{parsed=new URL(url,location.href)}catch(error){return false}
+  if(!["http:","https:"].includes(parsed.protocol)) return false;
+  const host=parsed.hostname.toLowerCase();
+  return MG_TUBE_INLINE_SITES.some(domain=>host===domain || host.endsWith("."+domain));
+}
+
 document.addEventListener("click",event=>{
   const link=event.target.closest("#googleSearchElement .gsc-webResult .gs-title a, #googleSearchElement .gsc-webResult a.gs-title");
   if(!link) return;
   const href=link.href;
   if(!href || href.startsWith("javascript:")) return;
-  event.preventDefault(); event.stopPropagation();
-  openMgSiteInside(href);
+
+  event.preventDefault();
+  event.stopPropagation();
+
+  if(isMgTubeInlineSite(href)){
+    openMgSiteInside(href);
+  }else{
+    window.open(href,"_blank","noopener,noreferrer");
+  }
 },true);
 $("mgSiteViewerBack").addEventListener("click",closeMgSiteViewer);
 
