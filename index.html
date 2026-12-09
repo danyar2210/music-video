@@ -1633,7 +1633,25 @@ body:after{
     <div id="googleSearchElement" class="gcse-search" dir="ltr"></div>
     <p id="googleSearchStatus" aria-live="polite">برای راه‌اندازی جستجو کمی صبر کنید...</p>
   </div>
+  <div id="mgSiteViewer" class="mg-site-viewer" style="display:none">
+    <div class="mg-site-viewer-toolbar">
+      <button type="button" id="mgSiteViewerBack">← بازگشت به نتایج</button>
+      <span id="mgSiteViewerAddress" dir="ltr"></span>
+    </div>
+    <iframe id="mgSiteViewerFrame" title="نمایش سایت انتخاب‌شده" referrerpolicy="strict-origin-when-cross-origin" allow="fullscreen; autoplay; clipboard-read; clipboard-write"></iframe>
+    <p class="mg-site-viewer-note">اگر سایت در این کادر باز نشد، احتمالاً اجازهٔ نمایش داخل سایت دیگر را نمی‌دهد؛ این محدودیت از طرف همان سایت است.</p>
+  </div>
 </section>
+
+<style>
+.mg-site-viewer{margin-top:18px;width:100%;min-width:0}
+.mg-site-viewer-toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px;padding:10px 12px;background:#1b191b;border:1px solid #383037;border-radius:12px}
+#mgSiteViewerBack{border:0;border-radius:9px;padding:10px 14px;background:#e91e4f;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+#mgSiteViewerAddress{flex:1;min-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#bbb;font-size:12px}
+#mgSiteViewerFrame{display:block;width:100%;height:min(78vh,900px);min-height:520px;border:1px solid #393238;border-radius:12px;background:#fff}
+.mg-site-viewer-note{color:#aaa;font-size:12px;line-height:1.9;margin:9px 3px}
+@media(max-width:650px){#mgSiteViewerFrame{height:72vh;min-height:420px}}
+</style>
 <footer>MG MUSIC · Official Music Videos</footer>
 </main>
 
@@ -1828,6 +1846,35 @@ function showGoogleSearch(updateHistory=true){
   }
   window.scrollTo({top:0,behavior:"smooth"});
 }
+
+function openMgSiteInside(url){
+  let parsed;
+  try{parsed=new URL(url,location.href)}catch(error){return}
+  if(!["http:","https:"].includes(parsed.protocol)) return;
+  const viewer=$("mgSiteViewer"), frame=$("mgSiteViewerFrame"), address=$("mgSiteViewerAddress");
+  if(!viewer || !frame) return;
+  address.textContent=parsed.href;
+  frame.src=parsed.href;
+  viewer.style.display="block";
+  $("googleSearchElement").style.display="none";
+  const status=$("googleSearchStatus"); if(status) status.style.display="none";
+  viewer.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function closeMgSiteViewer(){
+  const viewer=$("mgSiteViewer"), frame=$("mgSiteViewerFrame");
+  if(frame) frame.src="about:blank";
+  if(viewer) viewer.style.display="none";
+  const results=$("googleSearchElement"); if(results) results.style.display="block";
+}
+document.addEventListener("click",event=>{
+  const link=event.target.closest("#googleSearchElement .gsc-webResult .gs-title a, #googleSearchElement .gsc-webResult a.gs-title");
+  if(!link) return;
+  const href=link.href;
+  if(!href || href.startsWith("javascript:")) return;
+  event.preventDefault(); event.stopPropagation();
+  openMgSiteInside(href);
+},true);
+$("mgSiteViewerBack").addEventListener("click",closeMgSiteViewer);
 
 /* SHORTS */
 function renderShortsPage(){
