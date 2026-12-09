@@ -81,6 +81,23 @@ button:focus-visible,input:focus-visible{
 .nav-heading{padding:10px 13px;font-size:15px;font-weight:bold}
 .nav-caption{padding:12px;font-size:11px;color:#777;line-height:1.9}
 
+/* GOOGLE SEARCH PAGE */
+.google-search-page{display:none;min-height:65vh;width:100%;min-width:0;max-width:100%;overflow-x:hidden}
+.google-search-page h1{font-size:22px;margin:8px 0 22px}
+.google-search-frame{width:100%;max-width:100%;min-width:0;box-sizing:border-box;background:#fff;color:#202124;border:1px solid #303030;border-radius:14px;padding:clamp(10px,2vw,18px);min-height:150px;overflow:hidden}
+#googleSearchElement{display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box;direction:ltr;text-align:left;overflow:hidden}
+#googleSearchElement .gcse-search,#googleSearchElement .gsc-control-cse,#googleSearchElement .gsc-control-wrapper-cse,#googleSearchElement .gsc-results-wrapper-overlay,#googleSearchElement .gsc-resultsRoot,#googleSearchElement .gsc-results{display:block;width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important}
+#googleSearchElement .gsc-control-cse{background:#fff!important;border:0!important;padding:0!important}
+#googleSearchElement table.gsc-search-box,#googleSearchElement table.gsc-branding,#googleSearchElement table.gsc-table-result{width:100%!important;max-width:100%!important;box-sizing:border-box!important}
+#googleSearchElement .gsc-input-box{height:42px!important;border-radius:8px!important}
+#googleSearchElement input.gsc-input{direction:ltr!important;text-align:left!important;max-width:100%!important}
+#googleSearchElement .gsc-search-button-v2{height:42px!important;min-width:48px!important;border-radius:8px!important}
+#googleSearchElement .gsc-webResult.gsc-result,#googleSearchElement .gsc-results .gsc-imageResult{background:#fff!important;border-color:#e5e7eb!important}
+#googleSearchElement .gs-title a{color:#1558b0!important}
+#googleSearchElement .gs-snippet,#googleSearchElement .gs-visibleUrl{color:#333!important}
+#googleSearchStatus{color:#555!important;direction:rtl;text-align:right;line-height:1.9}
+@media(max-width:650px){.google-search-frame{padding:8px;border-radius:10px}#googleSearchElement .gsc-table-result{table-layout:auto!important}}
+
 /* MAIN */
 .main{
   margin-left:var(--sidebar);padding:calc(var(--header) + 18px) 28px 45px;
@@ -487,6 +504,7 @@ footer{
   <div class="nav-link" id="videosNav"><span class="nav-icon">▶</span><span>Videos</span></div>
   <div class="nav-link"><span class="nav-icon">♫</span><span>Music</span></div>
   <div class="nav-link" id="shortsNav"><span class="nav-icon">▣</span><span>Short Videos</span></div>
+  <div class="nav-link" id="googleSearchNav"><span class="nav-icon">⌕</span><span>موتور جستجو</span></div>
   <div class="nav-sep"></div>
   <div class="nav-heading">You ›</div>
   <div class="nav-link"><span class="nav-icon">▣</span><span>Library</span></div>
@@ -563,6 +581,14 @@ footer{
   <div class="shorts-feed" id="shortsFeed"></div>
   <p class="shorts-note">برای رفتن به ویدیوی بعدی به بالا یا پایین اسکرول کن. برای پخش و فعال شدن صدا روی ویدیو کلیک کن.</p>
 </section>
+
+<section class="google-search-page" id="googleSearchPage">
+  <h1>موتور جستجو</h1>
+  <div class="google-search-frame">
+    <div id="googleSearchElement" class="gcse-search" dir="ltr"></div>
+    <p id="googleSearchStatus" aria-live="polite">برای راه‌اندازی جستجو کمی صبر کنید...</p>
+  </div>
+</section>
 <footer>MG MUSIC · Official Music Videos</footer>
 </main>
 
@@ -621,6 +647,7 @@ const shorts = [
 
 const $=id=>document.getElementById(id);
 const homePage=$("homePage"),watchPage=$("watchPage"),shortsPage=$("shortsPage");
+const googleSearchPage=$("googleSearchPage");
 const player=$("watchPlayer"),shortsFeed=$("shortsFeed");
 
 let shortItems=[],shortPlayers=[];
@@ -651,6 +678,7 @@ function showOnly(page){
   homePage.style.display=page==="home"?"block":"none";
   watchPage.style.display=page==="watch"?"block":"none";
   shortsPage.style.display=page==="shorts"?"block":"none";
+  googleSearchPage.style.display=page==="google"?"block":"none";
 }
 function stopMainPlayer(){
   player.pause();player.removeAttribute("src");player.load();
@@ -674,12 +702,52 @@ function showHome(updateHistory=true){
   showOnly("home");setActiveNav("homeNav");
   if(updateHistory){
     const url=new URL(location.href);
-    url.searchParams.delete("video");url.searchParams.delete("short");
+    url.searchParams.delete("video");url.searchParams.delete("short");url.searchParams.delete("search");
     history.pushState({page:"home"},"",url);
   }
   window.scrollTo({top:0,behavior:"smooth"});
 }
 function showVideos(){showHome();setActiveNav("videosNav")}
+function loadMgGoogleSearch(){
+  const host=$("googleSearchElement");
+  const status=$("googleSearchStatus");
+  if(!host || host.dataset.started==="1") return;
+  host.dataset.started="1";
+  if(status) status.textContent="در حال اتصال به موتور جستجوی گوگل...";
+  // Inject Google only after the search page is visible and has a measurable width.
+  window.__gcse={parsetags:"onload"};
+  const script=document.createElement("script");
+  script.async=true;
+  script.src="https://cse.google.com/cse.js?cx=e28bd1296a98a4d47";
+  script.onload=()=>setTimeout(()=>{
+    const rendered=host.querySelector(".gsc-control-cse, .gsc-control-wrapper-cse");
+    if(status){
+      if(rendered) status.style.display="none";
+      else status.textContent="اسکریپت گوگل دریافت شد اما کادر جستجو ساخته نشد. شناسه موتور جستجو و تنظیمات سایت‌های مجاز را در پنل Google بررسی کن.";
+    }
+  },1200);
+  script.onerror=()=>{
+    if(status) status.textContent="اتصال به گوگل برقرار نشد. سایت را روی GitHub Pages یا هاست اجرا کن و دسترسی به cse.google.com را بررسی کن.";
+    host.dataset.started="0";
+  };
+  document.head.appendChild(script);
+  setTimeout(()=>{
+    if(status && status.style.display!=="none" && status.textContent.includes("در حال اتصال"))
+      status.textContent="هنوز پاسخی از گوگل نرسیده است. اینترنت، افزونه‌های مسدودکننده و تنظیمات موتور جستجو را بررسی کن.";
+  },10000);
+}
+function showGoogleSearch(updateHistory=true){
+  deactivateShorts();stopMainPlayer();currentVideoId=null;closeMenus();
+  showOnly("google");setActiveNav("googleSearchNav");
+  requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(loadMgGoogleSearch,150)));
+  if(updateHistory){
+    const url=new URL(location.href);
+    url.searchParams.delete("video");url.searchParams.delete("short");
+    url.searchParams.set("search","google");
+    history.pushState({page:"google"},"",url);
+  }
+  window.scrollTo({top:0,behavior:"smooth"});
+}
 
 /* SHORTS */
 function renderShortsPage(){
@@ -1167,6 +1235,7 @@ function activateShorts(){
 $("homeNav").addEventListener("click",()=>showHome());
 $("videosNav").addEventListener("click",showVideos);
 $("shortsNav").addEventListener("click",()=>showShorts(0));
+$("googleSearchNav").addEventListener("click",()=>showGoogleSearch());
 $("backHome").addEventListener("click",()=>showHome());
 $("logoHome").addEventListener("click",event=>{event.preventDefault();showHome()});
 $("menuToggle").addEventListener("click",()=>{
@@ -1213,9 +1282,10 @@ document.addEventListener("click",event=>{
 /* HISTORY */
 function openFromURL(){
   const params=new URLSearchParams(location.search);
-  const videoId=params.get("video"),shortId=params.get("short");
+  const videoId=params.get("video"),shortId=params.get("short"),searchPage=params.get("search");
   if(videoId)openVideo(videoId,false,false);
   else if(shortId)showShorts(Number(shortId)-1,false);
+  else if(searchPage==="google")showGoogleSearch(false);
   else showHome(false);
 }
 window.addEventListener("popstate",openFromURL);
