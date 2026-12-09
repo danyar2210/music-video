@@ -81,62 +81,24 @@ button:focus-visible,input:focus-visible{
 .nav-heading{padding:10px 13px;font-size:15px;font-weight:bold}
 .nav-caption{padding:12px;font-size:11px;color:#777;line-height:1.9}
 
-/* GOOGLE SEARCH PAGE — integrated MG TUBE dark theme */
-.google-search-page{display:none;min-height:65vh;width:100%;min-width:0;max-width:100%;overflow-x:hidden}
+/* GOOGLE SEARCH PAGE - INLINE / FULL WIDTH */
+.google-search-page{display:none;min-height:65vh;width:100%;min-width:0;max-width:100%;overflow:visible}
 .google-search-page h1{font-size:22px;margin:8px 0 22px}
-.google-search-frame{width:100%;max-width:100%;min-width:0;box-sizing:border-box;background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:14px;padding:clamp(10px,2vw,18px);min-height:150px;overflow:visible}
-#googleSearchElement{display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box;direction:ltr;text-align:left;overflow:visible;color:var(--text)}
-#googleSearchElement .gcse-search,#googleSearchElement .gsc-control-cse,#googleSearchElement .gsc-control-wrapper-cse,#googleSearchElement .gsc-results-wrapper-overlay,#googleSearchElement .gsc-resultsRoot,#googleSearchElement .gsc-results{display:block;width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important}
-#googleSearchElement .gsc-control-cse,#googleSearchElement .gsc-control-wrapper-cse{background:var(--panel)!important;color:var(--text)!important;border:0!important;padding:0!important}
-/* Convert Google's configured overlay result panel into an in-flow section. */
-#googleSearchElement .gsc-results-wrapper-overlay{position:static!important;inset:auto!important;z-index:auto!important;width:100%!important;height:auto!important;max-height:none!important;overflow:visible!important;background:var(--panel)!important;color:var(--text)!important;border:1px solid var(--border)!important;border-radius:12px!important;box-shadow:none!important;margin:12px 0 0!important;padding:12px!important}
-#googleSearchElement .gsc-results-wrapper-visible{display:block!important;visibility:visible!important;opacity:1!important}
-#googleSearchElement .gsc-results-close-btn{display:none!important}
+.google-search-frame{width:100%;max-width:100%;min-width:0;box-sizing:border-box;background:#191919;color:#f4f4f4;border:1px solid #303030;border-radius:14px;padding:clamp(10px,2vw,18px);min-height:150px;overflow:visible}
+#googleSearchElement{display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box;direction:ltr;text-align:left;position:relative;z-index:1}
+#googleSearchElement .gsc-control-cse{background:transparent!important;border:0!important;padding:0!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important}
+#googleSearchElement .gsc-control-wrapper-cse,#googleSearchElement .gsc-resultsRoot,#googleSearchElement .gsc-results{width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important}
 #googleSearchElement table.gsc-search-box,#googleSearchElement table.gsc-branding,#googleSearchElement table.gsc-table-result{width:100%!important;max-width:100%!important;box-sizing:border-box!important}
-#googleSearchElement .gsc-input-box{height:42px!important;border-radius:8px!important;background:#101010!important;border:1px solid var(--border)!important}
-#googleSearchElement input.gsc-input{direction:ltr!important;text-align:left!important;max-width:100%!important;color:#f4f4f4!important;background:#101010!important}
+#googleSearchElement .gsc-input-box{height:42px!important;border-radius:8px!important;background:#242424!important;border-color:#444!important}
+#googleSearchElement input.gsc-input{direction:ltr!important;text-align:left!important;max-width:100%!important;color:#fff!important}
 #googleSearchElement .gsc-search-button-v2{height:42px!important;min-width:48px!important;border-radius:8px!important;background:var(--red)!important;border-color:var(--red)!important}
-#googleSearchElement .gsc-webResult.gsc-result,#googleSearchElement .gsc-results .gsc-imageResult{background:var(--panel2)!important;border:1px solid var(--border)!important;border-radius:10px!important;padding:12px!important;margin:8px 0!important}
-#googleSearchElement .gsc-tabHeader{color:var(--muted)!important;border-color:var(--border)!important}
-#googleSearchElement .gsc-tabHeader.gsc-tabhActive{color:var(--text)!important;border-bottom:3px solid var(--red)!important}
+#googleSearchElement .gsc-webResult.gsc-result,#googleSearchElement .gsc-results .gsc-imageResult{background:#191919!important;border-color:#303030!important}
 #googleSearchElement .gs-title a{color:#ff4568!important}
-#googleSearchElement .gs-snippet,#googleSearchElement .gs-visibleUrl,#googleSearchElement .gsc-result-info,#googleSearchElement .gsc-orderby-label{color:var(--muted)!important}
-#googleSearchElement .gsc-cursor-page{color:#ff4568!important}
-#googleSearchStatus{color:var(--muted)!important;direction:rtl;text-align:right;line-height:1.9}
+#googleSearchElement .gs-snippet,#googleSearchElement .gs-visibleUrl{color:#ddd!important}
+#googleSearchElement .gsc-tabHeader{color:#ddd!important}
+#googleSearchElement .gsc-tabHeader.gsc-tabhActive{color:var(--red)!important;border-bottom-color:var(--red)!important}
+#googleSearchStatus{color:var(--muted);direction:rtl;text-align:right;line-height:1.9}
 @media(max-width:650px){.google-search-frame{padding:8px;border-radius:10px}#googleSearchElement .gsc-table-result{table-layout:auto!important}}
-
-
-/* Keep Google CSE results inline; suppress its page-dimming modal backdrop. */
-body > .gsc-modal-background,
-body > .gsc-modal-background-active,
-.gsc-modal-background,
-.gsc-modal-background-active,
-.gsc-results-overlay,
-.gsc-results-overlay-background{
-  display:none !important;
-  visibility:hidden !important;
-  opacity:0 !important;
-  pointer-events:none !important;
-}
-#googleSearchElement .gsc-results-wrapper-overlay{
-  position:static !important;
-  inset:auto !important;
-  display:block !important;
-  visibility:visible !important;
-  opacity:1 !important;
-  width:100% !important;
-  height:auto !important;
-  max-height:none !important;
-  overflow:visible !important;
-  transform:none !important;
-  box-shadow:none !important;
-}
-#googleSearchElement .gsc-control-cse,
-#googleSearchElement .gsc-control-wrapper-cse,
-#googleSearchElement .gsc-resultsRoot{
-  opacity:1 !important;
-  filter:none !important;
-}
 
 /* MAIN */
 .main{
@@ -625,7 +587,7 @@ footer{
 <section class="google-search-page" id="googleSearchPage">
   <h1>موتور جستجو</h1>
   <div class="google-search-frame">
-    <div id="googleSearchElement" dir="ltr"></div>
+    <div id="googleSearchElement" class="gcse-search" dir="ltr"></div>
     <p id="googleSearchStatus" aria-live="polite">برای راه‌اندازی جستجو کمی صبر کنید...</p>
   </div>
 </section>
@@ -753,10 +715,12 @@ function loadMgGoogleSearch(){
   const status=$("googleSearchStatus");
   if(!host) return;
   if(host.dataset.rendered==="1") return;
-  if(status){status.style.display="block";status.textContent="در حال اتصال به موتور جستجوی گوگل...";}
+  if(status){
+    status.style.display="block";
+    status.textContent="در حال اتصال به موتور جستجوی گوگل...";
+  }
 
-  // Use Google's explicit rendering API so the search element is created
-  // only after this page is visible, rather than relying on automatic parsing.
+  // Google CSE is rendered explicitly only after the search page becomes visible.
   if(window.google && window.google.search && window.google.search.cse && window.google.search.cse.element){
     renderMgGoogleSearch();
     return;
@@ -780,14 +744,15 @@ function loadMgGoogleSearch(){
   };
   document.head.appendChild(script);
 
-  // Fallback in case Google's initialization callback was not invoked.
+  // Fallback if Google's initialization callback is delayed or not fired.
   setTimeout(()=>{
-    if(host.dataset.rendered!=="1" && window.google && window.google.search && window.google.search.cse && window.google.search.cse.element){
+    const api=window.google && window.google.search && window.google.search.cse && window.google.search.cse.element;
+    if(host.dataset.rendered!=="1" && api && typeof api.render==="function"){
       renderMgGoogleSearch();
     }else if(host.dataset.rendered!=="1" && status){
-      status.textContent="گوگل پاسخ ساخت کادر جستجو را نداد. شناسه موتور جستجو یا تنظیمات آن را در پنل Google بررسی کن.";
+      status.textContent="گوگل هنوز کادر جستجو را بارگذاری نکرده است. شناسه موتور و تنظیمات آن را بررسی کن.";
     }
-  },8000);
+  },10000);
 }
 
 function renderMgGoogleSearch(){
@@ -797,13 +762,15 @@ function renderMgGoogleSearch(){
   const api=window.google && window.google.search && window.google.search.cse && window.google.search.cse.element;
   if(!api || typeof api.render!=="function") return;
   try{
+    // The standard search element places its search box and results in this page.
     api.render({div:"googleSearchElement",tag:"search"});
     host.dataset.rendered="1";
     host.dataset.loading="0";
     if(status) status.style.display="none";
   }catch(error){
     host.dataset.loading="0";
-    if(status) status.textContent="ساخت کادر جستجو با خطا روبه‌رو شد. تنظیمات موتور جستجو در پنل Google را بررسی کن.";
+    if(status) status.textContent="ساخت کادر جستجو با خطا روبه‌رو شد. تنظیمات Layout موتور گوگل را روی Full width قرار بده.";
+    console.error("MG TUBE Google CSE error:",error);
   }
 }
 function showGoogleSearch(updateHistory=true){
