@@ -113,8 +113,35 @@ button:focus-visible,input:focus-visible{
 #googleSearchElement .gsc-webResult.gsc-result,#googleSearchElement .gsc-results .gsc-imageResult{background:#191919!important;border-color:#303030!important}
 #googleSearchElement .gs-title a{color:#ff4568!important}
 #googleSearchElement .gs-snippet,#googleSearchElement .gs-visibleUrl{color:#ddd!important}
-#googleSearchElement .gsc-tabHeader{color:#ddd!important}
-#googleSearchElement .gsc-tabHeader.gsc-tabhActive{color:var(--red)!important;border-bottom-color:var(--red)!important}
+/* Google search tabs: match the dark MG TUBE theme */
+#googleSearchElement .gsc-tabsArea,
+#googleSearchElement .gsc-tabsArea div,
+#googleSearchElement .gsc-tabHeader{
+  background:#191919!important;
+  color:#e8e8e8!important;
+  border-color:#383838!important;
+  box-shadow:none!important
+}
+#googleSearchElement .gsc-tabHeader{
+  padding:10px 14px!important;
+  border:1px solid #383838!important;
+  border-bottom:2px solid transparent!important;
+  border-radius:7px 7px 0 0!important;
+  margin-right:6px!important
+}
+#googleSearchElement .gsc-tabHeader:hover{
+  background:#292929!important;
+  color:#fff!important
+}
+#googleSearchElement .gsc-tabHeader.gsc-tabhActive{
+  background:#242424!important;
+  color:var(--red)!important;
+  border:1px solid #444!important;
+  border-bottom:2px solid var(--red)!important
+}
+#googleSearchElement .gsc-tabHeader .gsc-tabData{
+  color:inherit!important
+}
 #googleSearchStatus{color:var(--muted);direction:rtl;text-align:right;line-height:1.9}
 @media(max-width:650px){.google-search-frame{padding:8px;border-radius:10px}#googleSearchElement .gsc-table-result{table-layout:auto!important}}
 
