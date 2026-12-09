@@ -1510,6 +1510,32 @@ body:after{
   color:#eee!important;
 }
 
+
+
+/* MG TUBE AI CHAT */
+.ai-page{display:none;min-height:72vh;max-width:1050px;margin:0 auto}
+.ai-hero{display:flex;align-items:center;gap:18px;margin:4px 0 22px;padding:22px;border:1px solid #4b2936;border-radius:22px;background:radial-gradient(ellipse at 85% 0%,#ff17442a,transparent 45%),linear-gradient(135deg,#21151a,#131113)}
+.ai-mark{width:60px;height:60px;flex:0 0 60px;display:grid;place-items:center;border-radius:19px;background:linear-gradient(135deg,#ff3158,#8f0028);font-size:34px;box-shadow:0 8px 26px #ff174433}
+.ai-eyebrow{font-size:10px;letter-spacing:2px;color:#ff718b;direction:ltr;display:inline-block;font-weight:800}
+.ai-hero h1{font-size:25px;margin:2px 0 4px}.ai-hero p{font-size:13px;color:#b9aab0;margin:0}
+.ai-chat-shell{height:min(68vh,690px);min-height:430px;display:flex;flex-direction:column;overflow:hidden;border:1px solid #49303a;border-radius:21px;background:linear-gradient(160deg,#1b1719,#111011);box-shadow:0 18px 50px #0006}
+.ai-chat-top{height:68px;flex:0 0 68px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #392831}
+.ai-chat-top strong,.ai-chat-top small{display:block}.ai-chat-top strong{font-size:14px}.ai-chat-top small{font-size:11px;color:#9d8d94;margin-top:3px}
+.ai-new-chat{border:1px solid #593041;border-radius:11px;background:#2b1820;padding:9px 12px;color:#ffdce4;font-size:12px}
+.ai-messages{flex:1;overflow:auto;padding:22px;display:flex;flex-direction:column;gap:15px;scroll-behavior:smooth}
+.ai-welcome{margin:auto;text-align:center;color:#cfc3c8}.ai-welcome>span{display:grid;place-items:center;width:58px;height:58px;margin:0 auto 12px;border-radius:19px;background:#351723;color:#ff6a87;font-size:30px}.ai-welcome h2{font-size:18px;color:#fff;margin:0 0 7px}.ai-welcome p{font-size:12px;margin:0;color:#a99ba1}
+.ai-message{max-width:min(82%,720px);padding:12px 15px;border-radius:16px;font-size:13px;line-height:2;white-space:pre-wrap;overflow-wrap:anywhere}
+.ai-message.user{align-self:flex-start;background:linear-gradient(135deg,#a90031,#641326);color:#fff;border:1px solid #c52b50;border-bottom-right-radius:5px}
+.ai-message.assistant{align-self:flex-end;background:#282226;border:1px solid #45353d;color:#f2e9ed;border-bottom-left-radius:5px}
+.ai-message.error{border-color:#8a3333;color:#ffb8b8}
+.ai-typing{align-self:flex-end;color:#b9aab0;font-size:12px;padding:5px 10px}
+.ai-composer{display:flex;align-items:flex-end;gap:10px;padding:13px;border-top:1px solid #392831;background:#171416}
+.ai-composer textarea{flex:1;resize:vertical;max-height:130px;min-height:46px;padding:12px 14px;border:1px solid #493740;border-radius:13px;background:#211c20;color:#fff;outline:none;line-height:1.8;font-size:13px}
+.ai-composer textarea:focus{border-color:#b82b4e;box-shadow:0 0 0 3px #ff17441a}
+.ai-composer button{width:46px;height:46px;flex:0 0 46px;border:0;border-radius:13px;background:linear-gradient(135deg,#ff3158,#c90035);font-size:22px;color:#fff}
+.ai-composer button:disabled{opacity:.5;cursor:not-allowed}.ai-footnote{text-align:center;padding:0 10px 10px;color:#887b81;font-size:10px}
+@media(max-width:650px){.ai-hero{padding:16px;border-radius:16px;gap:12px}.ai-mark{width:48px;height:48px;flex-basis:48px;font-size:27px}.ai-hero h1{font-size:20px}.ai-hero p{font-size:11px}.ai-chat-shell{height:calc(100dvh - 205px);min-height:390px;border-radius:16px}.ai-messages{padding:14px}.ai-message{max-width:92%;font-size:12px}.ai-chat-top{padding:0 12px}.ai-new-chat{font-size:10px;padding:8px}.ai-composer{padding:9px;gap:7px}.ai-composer textarea{font-size:12px}}
+
 </style>
 </head>
 
@@ -1541,6 +1567,7 @@ body:after{
   <div class="nav-link"><span class="nav-icon">♫</span><span>Music</span></div>
   <div class="nav-link" id="shortsNav"><span class="nav-icon">▣</span><span>Short Videos</span></div>
   <div class="nav-link" id="googleSearchNav"><span class="nav-icon">⌕</span><span>موتور جستجو</span></div>
+  <div class="nav-link" id="aiNav"><span class="nav-icon">✦</span><span>هوش مصنوعی</span></div>
   <div class="nav-sep"></div>
   <div class="nav-heading">You ›</div>
   <div class="nav-link"><span class="nav-icon">▣</span><span>Library</span></div>
@@ -1634,6 +1661,26 @@ body:after{
     <p id="googleSearchStatus" aria-live="polite">برای راه‌اندازی جستجو کمی صبر کنید...</p>
   </div>
 </section>
+
+<section id="aiPage" class="ai-page" dir="rtl">
+  <div class="ai-hero">
+    <div class="ai-mark">✦</div>
+    <div><span class="ai-eyebrow">MG TUBE AI</span><h1>هوش مصنوعی</h1>
+      <p>هر سؤالی داری بپرس؛ با قدرت DeepSeek گفتگو کن.</p></div>
+  </div>
+  <div class="ai-chat-shell">
+    <div class="ai-chat-top"><div><strong>دستیار هوشمند MG</strong><small>پاسخ‌گویی با DeepSeek</small></div>
+      <button type="button" id="aiNewChat" class="ai-new-chat">＋ گفت‌وگوی جدید</button></div>
+    <div id="aiMessages" class="ai-messages" aria-live="polite">
+      <div class="ai-welcome"><span>✦</span><h2>سلام! چطور می‌تونم کمکت کنم؟</h2><p>سؤالت رو بنویس تا با هم بررسی کنیم.</p></div>
+    </div>
+    <form id="aiForm" class="ai-composer">
+      <textarea id="aiInput" rows="1" maxlength="6000" placeholder="پیامت رو اینجا بنویس..." aria-label="متن پیام"></textarea>
+      <button id="aiSend" type="submit" aria-label="ارسال پیام">➤</button>
+    </form>
+    <div class="ai-footnote">پاسخ‌ها توسط هوش مصنوعی تولید می‌شوند و ممکن است نیاز به بررسی داشته باشند.</div>
+  </div>
+</section>
 <footer>MG MUSIC · Official Music Videos</footer>
 </main>
 
@@ -1641,6 +1688,7 @@ body:after{
   <button id="mobileHome" class="active"><strong>⌂</strong>Home</button>
   <button id="mobileVideos"><strong>▶</strong>Videos</button>
   <button id="mobileShorts"><strong>▣</strong>Shorts</button>
+  <button id="mobileAI"><strong>✦</strong>هوش مصنوعی</button>
 </nav>
 
 <script>
@@ -1692,7 +1740,7 @@ const shorts = [
 
 const $=id=>document.getElementById(id);
 const homePage=$("homePage"),watchPage=$("watchPage"),shortsPage=$("shortsPage");
-const googleSearchPage=$("googleSearchPage");
+const googleSearchPage=$("googleSearchPage"),aiPage=$("aiPage");
 const player=$("watchPlayer"),shortsFeed=$("shortsFeed");
 
 let shortItems=[],shortPlayers=[];
@@ -1714,6 +1762,7 @@ function setActiveNav(id){
   $("mobileHome").classList.toggle("active",id==="homeNav");
   $("mobileVideos").classList.toggle("active",id==="videosNav");
   $("mobileShorts").classList.toggle("active",id==="shortsNav");
+  $("mobileAI").classList.toggle("active",id==="aiNav");
 }
 function closeMenus(){
   $("watchMenu").classList.remove("open");
@@ -1724,6 +1773,7 @@ function showOnly(page){
   watchPage.style.display=page==="watch"?"block":"none";
   shortsPage.style.display=page==="shorts"?"block":"none";
   googleSearchPage.style.display=page==="google"?"block":"none";
+  aiPage.style.display=page==="ai"?"block":"none";
 }
 function stopMainPlayer(){
   player.pause();player.removeAttribute("src");player.load();
@@ -1825,6 +1875,18 @@ function showGoogleSearch(updateHistory=true){
     url.searchParams.delete("video");url.searchParams.delete("short");
     url.searchParams.set("search","google");
     history.pushState({page:"google"},"",url);
+  }
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function showAI(updateHistory=true){
+  deactivateShorts();stopMainPlayer();currentVideoId=null;closeMenus();
+  showOnly("ai");setActiveNav("aiNav");
+  if(updateHistory){
+    const url=new URL(location.href);
+    url.searchParams.delete("video");url.searchParams.delete("short");url.searchParams.delete("search");
+    url.searchParams.set("page","ai");
+    history.pushState({page:"ai"},"",url);
   }
   window.scrollTo({top:0,behavior:"smooth"});
 }
@@ -2316,6 +2378,8 @@ $("homeNav").addEventListener("click",()=>showHome());
 $("videosNav").addEventListener("click",showVideos);
 $("shortsNav").addEventListener("click",()=>showShorts(0));
 $("googleSearchNav").addEventListener("click",()=>showGoogleSearch());
+$("aiNav").addEventListener("click",()=>showAI());
+$("mobileAI").addEventListener("click",()=>showAI());
 $("backHome").addEventListener("click",()=>showHome());
 $("logoHome").addEventListener("click",event=>{event.preventDefault();showHome()});
 $("menuToggle").addEventListener("click",()=>{
@@ -2359,13 +2423,51 @@ document.addEventListener("click",event=>{
   }
 });
 
+/* DEEPSEEK CHAT — calls a secure server-side proxy, never the API key directly */
+const DEEPSEEK_PROXY_URL="https://YOUR-CLOUDFLARE-WORKER.workers.dev/chat"; // Replace with your deployed Worker URL
+const AI_HISTORY_KEY="mgtube_ai_history_v1";
+let aiHistory=[];
+try{aiHistory=JSON.parse(localStorage.getItem(AI_HISTORY_KEY)||"[]");if(!Array.isArray(aiHistory))aiHistory=[];}catch(error){aiHistory=[];}
+function saveAIHistory(){try{localStorage.setItem(AI_HISTORY_KEY,JSON.stringify(aiHistory.slice(-40)));}catch(error){}}
+function renderAIHistory(){
+  const box=$("aiMessages");box.innerHTML="";
+  if(!aiHistory.length){box.innerHTML='<div class="ai-welcome"><span>✦</span><h2>سلام! چطور می‌تونم کمکت کنم؟</h2><p>سؤالت رو بنویس تا با هم بررسی کنیم.</p></div>';return;}
+  aiHistory.forEach(item=>{const node=document.createElement("div");node.className="ai-message "+(item.role==="user"?"user":"assistant");node.textContent=item.content;box.appendChild(node);});
+  box.scrollTop=box.scrollHeight;
+}
+function addAIMessage(role,content,extraClass=""){
+  const box=$("aiMessages");const welcome=box.querySelector(".ai-welcome");if(welcome)welcome.remove();
+  const node=document.createElement("div");node.className="ai-message "+role+(extraClass?" "+extraClass:"");node.textContent=content;box.appendChild(node);box.scrollTop=box.scrollHeight;return node;
+}
+$("aiNewChat").addEventListener("click",()=>{aiHistory=[];saveAIHistory();renderAIHistory();$("aiInput").focus();});
+$("aiForm").addEventListener("submit",async event=>{
+  event.preventDefault();const input=$("aiInput"),send=$("aiSend"),question=input.value.trim();
+  if(!question||send.disabled)return;
+  if(DEEPSEEK_PROXY_URL.includes("YOUR-CLOUDFLARE-WORKER")){
+    addAIMessage("assistant","برای فعال شدن پاسخ‌گویی، ابتدا Worker کلادفلر را راه‌اندازی و آدرس آن را در کد سایت وارد کن.","error");return;
+  }
+  aiHistory.push({role:"user",content:question});addAIMessage("user",question);input.value="";send.disabled=true;
+  const typing=document.createElement("div");typing.className="ai-typing";typing.textContent="در حال فکر کردن...";$("aiMessages").appendChild(typing);$("aiMessages").scrollTop=$("aiMessages").scrollHeight;
+  try{
+    const response=await fetch(DEEPSEEK_PROXY_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:aiHistory.slice(-20)})});
+    const data=await response.json().catch(()=>({}));
+    if(!response.ok)throw new Error(data.error||"ارتباط با سرویس هوش مصنوعی ناموفق بود.");
+    const answer=data.reply||data.choices?.[0]?.message?.content;
+    if(!answer)throw new Error("پاسخی از سرویس دریافت نشد.");
+    aiHistory.push({role:"assistant",content:answer});addAIMessage("assistant",answer);saveAIHistory();
+  }catch(error){addAIMessage("assistant",error.message||"خطایی رخ داد. دوباره تلاش کن.","error");}
+  finally{typing.remove();send.disabled=false;input.focus();}
+});
+renderAIHistory();
+
 /* HISTORY */
 function openFromURL(){
   const params=new URLSearchParams(location.search);
-  const videoId=params.get("video"),shortId=params.get("short"),searchPage=params.get("search");
+  const videoId=params.get("video"),shortId=params.get("short"),searchPage=params.get("search"),page=params.get("page");
   if(videoId)openVideo(videoId,false,false);
   else if(shortId)showShorts(Number(shortId)-1,false);
   else if(searchPage==="google")showGoogleSearch(false);
+  else if(page==="ai")showAI(false);
   else showHome(false);
 }
 window.addEventListener("popstate",openFromURL);
